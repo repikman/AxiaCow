@@ -209,7 +209,7 @@ ADUC, ou `dsacls`), en ne choisissant que ce que vous utilisez :
 | Fonctionnalité | Délégation sur les UO gérées |
 | --- | --- |
 | Tout lire | la lecture par défaut de *Utilisateurs authentifiés* suffit |
-| Modifier les utilisateurs | Écriture sur `displayName`, `mail` sur les objets utilisateur |
+| Modifier les utilisateurs | Écriture sur `displayName`, `mail`, `userAccountControl` sur les objets utilisateur |
 | Réinitialiser les mots de passe | *Réinitialiser le mot de passe* sur les objets utilisateur |
 | Créer / supprimer des utilisateurs | Créer/Supprimer des objets *Utilisateur* (et *inetOrgPerson*) |
 | Groupes | Écriture sur `member`, `description` ; Créer/Supprimer des objets *Groupe* |

@@ -189,7 +189,7 @@ you use:
 | Feature | Delegation on the managed OUs |
 | --- | --- |
 | Read anything | default *Authenticated Users* read is enough |
-| Edit users | Write `displayName`, `mail` on user objects |
+| Edit users | Write `displayName`, `mail`, `userAccountControl` on user objects |
 | Reset passwords | *Reset Password* on user objects |
 | Create / delete users | Create/Delete *User* (and *inetOrgPerson*) objects |
 | Groups | Write `member`, `description`; Create/Delete *Group* objects |

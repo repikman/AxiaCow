@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>כבר קיימת רשומה בשם הזה במקום שבו נוצרים חשבונות חדשים. תנו לחשבון שם אחר.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>אי אפשר לנעול את החשבון שלכם.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>הספרייה הזו אינה יכולה לשמור נעילת חשבון או את הסימון «הסיסמה לעולם לא פגה».</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>החשבון עדיין אינו זמין מסיבה אחרת, למשל משום שפג תוקפו.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow ענה לבקשת ה-API.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow ענה בקוד HTTP {0}.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow דחה את מפתח ה-API.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל Mailcow בכתובת הזו.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow לא ענה לפני תום הזמן הקצוב.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>הזינו כתובת Mailcow לפני בדיקת החיבור.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>לא נשמר מפתח API של Mailcow. הזינו מפתח כדי לבדוק את החיבור.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>לחשבון זה אין כתובת דואר, ולכן אי אפשר לנהל כינויי Mailcow.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>החיבור ל-Mailcow כבוי או חלקי. מנהל יכול להגדיר אותו תחת ניהול → Mailcow.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>כינוי אינו יכול להיות אותה כתובת כמו תיבת הדואר.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Mailcow דחה את מפתח ה-API בעת קריאה או שינוי של כינויים.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל Mailcow כדי לקרוא או לשנות כינויים.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow לא ענה לבקשת הכינויים לפני תום הזמן הקצוב.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow ענה לבקשת הכינויים בקוד HTTP {0}.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow דחה את שינוי הכינוי.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>Mailcow דחה את מפתח ה-API בעת בקשת סנכרון LDAP.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>לא ניתן היה להגיע אל Mailcow כדי לבקש סנכרון LDAP.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow לא ענה לבקשת סנכרון LDAP לפני תום הזמן הקצוב.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow ענה לבקשת סנכרון LDAP בקוד HTTP {0}.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow דחה את בקשת סנכרון LDAP.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>החשבון נוצר, אבל Mailcow לא יצר את תיבת הדואר בזמן.</value>
+  </data>
 </root>

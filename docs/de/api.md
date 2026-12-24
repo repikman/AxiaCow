@@ -145,8 +145,10 @@ Berechtigung in Klammern. *anon* = kein Token erforderlich.
 | GET | `/users/search` | `users.read` | Paginiert; `filter` wird mit mail, Namen, uid, sAMAccountName, UPN abgeglichen |
 | GET | `/users/{id}` | `users.read` | Ein Benutzer |
 | GET | `/users/{id}/attributes` | `users.read` | `{ id, dn, attributes: [{ name, values, isBinary, isRedacted }] }` |
-| POST | `/users` | `users.create` | `{ email, name, password }` → `201` |
-| PUT | `/users/{id}` | `users.update` | `{ name, email?, password? }` → `200` |
+| GET | `/users/{id}/mailcow-aliases` | `users.update` | `{ available, mailbox, aliases, message }` |
+| GET | `/users/mailcow-sync` | `users.create` | `{ available, message }` |
+| POST | `/users` | `users.create` | `{ email, name, password, syncMailcow? }` → `201` |
+| PUT | `/users/{id}` | `users.update` | `{ name, email?, password?, locked?, passwordNeverExpires?, aliases? }` → `200` |
 | DELETE | `/users/{id}` | `users.delete` | `204` |
 | POST | `/users/bulk/sync` | `users.bulk` (+ create/update) | Array von Zeilen → `207` mit Ergebnissen pro Zeile |
 | POST | `/users/bulk` | `users.bulk` (+ create/update) | Array von Zeilen → `202 { jobId }` |
@@ -156,7 +158,7 @@ Berechtigung in Klammern. *anon* = kein Token erforderlich.
 Benutzer:
 
 ```json
-{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ] }
+{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ], "locked": false, "passwordNeverExpires": false }
 ```
 
 Bulk-Zeile: `{ "operation": "create" | "update", "email", "name", "password"?, "newEmail"? }`.
@@ -264,6 +266,14 @@ außer dass eine Änderung von Host, Port oder Failover-Hosts es erfordert.
 | GET | `/rate-limit-settings/{policyName}` | `ratelimits.manage` | |
 | PUT | `/rate-limit-settings/{policyName}` | `ratelimits.manage` | `{ permitLimit ≥ 1, windowSeconds ≥ 1, queueLimit ≥ 0, enabled }` |
 
+
+### Mailcow
+
+| Method | Path | Permission | |
+| --- | --- | --- | --- |
+| GET | `/mailcow/settings` | `mailcow.manage` | `{ baseUrl, apiKeySet, skipTlsVerify, timeoutSeconds, enabled }` |
+| PUT | `/mailcow/settings` | `mailcow.manage` | `{ baseUrl, apiKey?, skipTlsVerify, timeoutSeconds, enabled }` |
+| POST | `/mailcow/settings/test` | `mailcow.manage` | `{ success, statusCode, message }` |
 ### Audit
 
 | Methode | Pfad | Berechtigung | |

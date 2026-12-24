@@ -331,4 +331,76 @@
     <value>An entry with this name already exists where new accounts are created. Give the account a different name.</value>
     <comment>The account's name becomes its CN in Active Directory. Names no account: it would reach the log unmasked.</comment>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>You cannot lock your own account.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>This directory cannot store account lock or password-never-expires flags.</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>The account is still unavailable for another reason, such as an expired account.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow answered the API request.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow answered with HTTP {0}.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow refused the API key.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>Could not reach Mailcow at that address.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow did not answer before the timeout.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>Enter a Mailcow address before testing the connection.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>No Mailcow API key is stored. Enter one to test the connection.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>This account has no email address, so Mailcow aliases cannot be managed.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>The Mailcow connection is off or incomplete. An administrator can set it under Management → Mailcow.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>An alias cannot be the same address as the mailbox.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Mailcow refused the API key while reading or changing aliases.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>Could not reach Mailcow to read or change aliases.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow did not answer the alias request before the timeout.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow answered the alias request with HTTP {0}.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow refused the alias change.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>Mailcow refused the API key while requesting an LDAP sync.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>Could not reach Mailcow to request an LDAP sync.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow did not answer the LDAP sync request before the timeout.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow answered the LDAP sync request with HTTP {0}.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow refused the LDAP sync request.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>The account was created, but Mailcow did not create the mailbox in time.</value>
+  </data>
 </root>

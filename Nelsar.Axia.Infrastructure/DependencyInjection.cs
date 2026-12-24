@@ -18,6 +18,7 @@ using Nelsar.Axia.Infrastructure.Identity.Abstractions;
 using Nelsar.Axia.Infrastructure.Identity.Providers;
 using Nelsar.Axia.Infrastructure.BackgroundServices;
 using Nelsar.Axia.Infrastructure.Events;
+using Nelsar.Axia.Infrastructure.Mailcow;
 using Nelsar.Axia.Infrastructure.Persistence;
 using Nelsar.Axia.Infrastructure.Persistence.Repositories;
 using Nelsar.Axia.Infrastructure.RateLimiting;
@@ -134,6 +135,8 @@ public static class DependencyInjection
         services.AddScoped<IRolePermissionRepository, RolePermissionRepository>();
         services.AddScoped<IRateLimitSettingsRepository, RateLimitSettingsRepository>();
         services.AddScoped<IRateLimitSettingsProvider, RateLimitSettingsProvider>();
+        services.AddScoped<IMailcowSettingsRepository, MailcowSettingsRepository>();
+        services.AddScoped<IMailcowClient, MailcowApiClient>();
 
         services.AddDomainEvents();
 

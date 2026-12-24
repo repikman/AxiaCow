@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>يوجد بالفعل إدخال بهذا الاسم في الموضع الذي تُنشأ فيه الحسابات الجديدة. اختر اسمًا آخر للحساب.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>لا يمكنك قفل حسابك الخاص.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>لا يمكن لهذا الدليل تخزين قفل الحساب أو علامة «كلمة المرور لا تنتهي صلاحيتها أبدًا».</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>الحساب ما زال غير متاح لسبب آخر، مثل انتهاء صلاحية الحساب.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>استجاب Mailcow لطلب الواجهة.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>استجاب Mailcow برمز HTTP {0}.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>رفض Mailcow مفتاح الواجهة.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى Mailcow على هذا العنوان.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>لم يستجب Mailcow قبل انتهاء المهلة.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>أدخل عنوان Mailcow قبل اختبار الاتصال.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>لا يوجد مفتاح واجهة Mailcow محفوظ. أدخله لاختبار الاتصال.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>لا يملك هذا الحساب عنوان بريد، لذلك لا يمكن إدارة أسماء Mailcow المستعارة.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>اتصال Mailcow متوقف أو غير مكتمل. يمكن للمسؤول ضبطه من الإدارة → Mailcow.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>لا يمكن أن يكون الاسم المستعار هو عنوان صندوق البريد نفسه.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>رفض Mailcow مفتاح الواجهة أثناء قراءة الأسماء المستعارة أو تغييرها.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى Mailcow لقراءة الأسماء المستعارة أو تغييرها.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>لم يستجب Mailcow لطلب الأسماء المستعارة قبل انتهاء المهلة.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>استجاب Mailcow لطلب الأسماء المستعارة برمز HTTP {0}.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>رفض Mailcow تغيير الاسم المستعار.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>رفض Mailcow مفتاح الواجهة عند طلب المزامنة مع LDAP.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>تعذر الوصول إلى Mailcow لطلب المزامنة مع LDAP.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>لم يستجب Mailcow لطلب مزامنة LDAP قبل انتهاء المهلة.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>استجاب Mailcow لطلب مزامنة LDAP برمز HTTP {0}.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>رفض Mailcow طلب مزامنة LDAP.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>أُنشئ الحساب، لكن Mailcow لم ينشئ صندوق البريد في الوقت المحدد.</value>
+  </data>
 </root>

@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>Dort, wo neue Konten angelegt werden, gibt es bereits einen Eintrag mit diesem Namen. Geben Sie dem Konto einen anderen Namen.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>Sie können Ihr eigenes Konto nicht sperren.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>Dieses Verzeichnis kann Kontosperren oder das Kennzeichen „Kennwort läuft nie ab“ nicht speichern.</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>Das Konto ist aus einem anderen Grund weiterhin nicht verfügbar, etwa weil es abgelaufen ist.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow hat die API-Anfrage beantwortet.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow hat mit HTTP {0} geantwortet.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow hat den API-Schlüssel abgelehnt.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>Mailcow war unter dieser Adresse nicht erreichbar.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow hat vor Ablauf des Zeitlimits nicht geantwortet.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>Geben Sie eine Mailcow-Adresse ein, bevor Sie die Verbindung prüfen.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>Es ist kein Mailcow-API-Schlüssel gespeichert. Geben Sie einen ein, um die Verbindung zu prüfen.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>Dieses Konto hat keine E-Mail-Adresse, daher können Mailcow-Aliase nicht verwaltet werden.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>Die Mailcow-Verbindung ist aus oder unvollständig. Ein Administrator kann sie unter Verwaltung → Mailcow einrichten.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>Ein Alias darf nicht dieselbe Adresse wie das Postfach sein.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Mailcow hat den API-Schlüssel beim Lesen oder Ändern von Aliasen abgelehnt.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>Mailcow war nicht erreichbar, um Aliase zu lesen oder zu ändern.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow hat die Alias-Anfrage vor Ablauf des Zeitlimits nicht beantwortet.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow hat die Alias-Anfrage mit HTTP {0} beantwortet.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow hat die Alias-Änderung abgelehnt.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>Mailcow hat den API-Schlüssel bei der LDAP-Synchronisierung abgelehnt.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>Mailcow war nicht erreichbar, um die LDAP-Synchronisierung anzufordern.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow hat die LDAP-Synchronisierungsanfrage vor Ablauf des Zeitlimits nicht beantwortet.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow hat die LDAP-Synchronisierungsanfrage mit HTTP {0} beantwortet.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow hat die LDAP-Synchronisierungsanfrage abgelehnt.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>Das Konto wurde angelegt, aber Mailcow hat das Postfach nicht rechtzeitig erstellt.</value>
+  </data>
 </root>

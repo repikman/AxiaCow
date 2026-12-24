@@ -3,7 +3,7 @@
 # page's first heading, and what a page needs beyond that (its place in the navigation, its
 # search-result description) is set here under `defaults` rather than in front matter.
 
-title: Nelsar.Axia
+title: AxiaCow
 tagline: Web console and REST API for Active Directory and LDAP
 description: >-
   Self-hosted web console and REST API for Active Directory and OpenLDAP: users, groups,

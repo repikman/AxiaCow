@@ -1,6 +1,6 @@
-# Nelsar.Axia documentation
+# AxiaCow documentation
 
-Nelsar.Axia is a self-hosted web console and REST API for managing Active Directory, OpenLDAP and
+AxiaCow is a self-hosted web console and REST API for managing Active Directory, OpenLDAP and
 other LDAP directories: users, groups, organizational units and computer accounts, with roles
 mapped from directory groups, an audit log and bulk provisioning.
 
@@ -31,6 +31,11 @@ directory.
 | [Directories](directories.md) | Active Directory and OpenLDAP, connection security, several directories at once, failover, what is read and what is written. |
 | [Access control](access-control.md) | Roles, the permission catalogue, role mappings, protected accounts and groups. |
 | [Features](features.md) | Users, bulk operations, the login generator, groups, organizational units, computers, audit log, rate limits, the console. |
+| [Account flags (fork)](fork/account-flags.md) | Locking an account and password-never-expires, as added in this fork. |
+| [Self-registration (fork)](fork/self-registration.md) | The login page hides Register unless a deployment turns self-registration on. |
+| [Mailcow connection (fork)](fork/mailcow-settings.md) | Admin-only Mailcow API address, key and connection test. |
+| [Mailcow aliases (fork)](fork/mailcow-aliases.md) | Create and delete a user's Mailcow aliases from the edit form. |
+| [Mailcow LDAP sync (fork)](fork/mailcow-ldap-sync.md) | Ask Mailcow to import a newly created account immediately. |
 | [REST API](api.md) | Conventions — authentication, headers, paging, errors — and every endpoint. |
 | [Operations](operations.md) | Logging and log shipping, the database and migrations, caches, backups. |
 | [Troubleshooting](troubleshooting.md) | Startup refusals, sign-in failures and odd listings, with their causes. |

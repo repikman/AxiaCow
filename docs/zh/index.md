@@ -9,9 +9,9 @@ description: >-
   提供基于角色的访问控制、审计日志和批量账户配置。
 ---
 
-# Nelsar.Axia — 面向 Active Directory 和 LDAP 的开源 Web 控制台与 REST API
+# AxiaCow — 面向 Active Directory 和 LDAP 的开源 Web 控制台与 REST API
 
-**Nelsar.Axia** 是一个自托管的 Web 界面和 REST API，用于通过浏览器管理 **Active Directory**、
+**AxiaCow** 是一个自托管的 Web 界面和 REST API，用于通过浏览器管理 **Active Directory**、
 **Samba AD**、**OpenLDAP** 及其他 LDAP 目录：在一个实例中跨多个目录管理用户、组、组织单位（OU）
 和计算机账户——并具备基于角色的访问控制、
 审计日志和批量用户开通功能。

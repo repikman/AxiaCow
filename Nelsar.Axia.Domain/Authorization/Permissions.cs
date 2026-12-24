@@ -47,6 +47,12 @@ public static class Permissions
     public const string RateLimitsManage = "ratelimits.manage";
 
     /// <summary>
+    /// The Mailcow API address, key and related connection settings. The key can change
+    /// mailboxes, so this belongs with the other administrator-only settings.
+    /// </summary>
+    public const string MailcowManage = "mailcow.manage";
+
+    /// <summary>
     /// Editing group-to-role mappings and role-to-permission grants. Effectively root: whoever
     /// holds it can grant themselves everything else, so it belongs to the smallest possible
     /// set of people and every use of it is audited.
@@ -75,6 +81,7 @@ public static class Permissions
         AuditRead,
         ProvidersManage,
         RateLimitsManage,
+        MailcowManage,
         RolesManage,
     ];
 

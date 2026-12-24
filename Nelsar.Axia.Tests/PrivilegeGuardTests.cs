@@ -111,6 +111,7 @@ public class PrivilegeGuardTests
         services.AddSingleton(new Mock<IBulkJobStore>().Object);
         services.Configure<DirectoryProtectionOptions>(options => options.ProtectedGroups = protectedGroups);
         services.WithAuditTrail();
+        services.WithMailcowPorts();
 
         return (services.BuildServiceProvider().GetRequiredService<ISender>(), ldap);
     }

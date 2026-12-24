@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>Жаңа тіркелгілер жасалатын жерде осындай атты жазба бар. Басқа атау көрсетіңіз.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>Өз тіркелгіңізді бұғаттауға болмайды.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>Бұл каталог тіркелгі бұғаттауын немесе «құпиясөз мерзімі ешқашан өтпейді» жалаушасын сақтай алмайды.</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>Тіркелгі басқа себеппен әлі қолжетімсіз, мысалы мерзімі өтіп кеткен.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow API сұрауына жауап берді.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow HTTP {0} кодымен жауап берді.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow API кілтін қабылдамады.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>Осы мекенжай бойынша Mailcow-қа қосылу мүмкін болмады.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow күту уақыты аяқталғанша жауап бермеді.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>Қосылымды тексермес бұрын Mailcow мекенжайын көрсетіңіз.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>Mailcow API кілті сақталмаған. Қосылымды тексеру үшін оны енгізіңіз.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>Бұл тіркелгіде пошта мекенжайы жоқ, сондықтан Mailcow бүркеншіктерін басқару мүмкін емес.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>Mailcow қосылымы өшірулі немесе толық емес. Әкімші оны Басқару → Mailcow бөлімінде баптай алады.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>Бүркеншік жәшіктің өзімен бірдей мекенжай бола алмайды.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Бүркеншіктерді оқу немесе өзгерту кезінде Mailcow API кілтін қабылдамады.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>Бүркеншіктерді оқу немесе өзгерту үшін Mailcow-қа қосылу мүмкін болмады.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow бүркеншік сұрауына күту уақыты аяқталғанша жауап бермеді.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow бүркеншік сұрауына HTTP {0} кодымен жауап берді.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow бүркеншік өзгерісін қабылдамады.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>LDAP синхрондауын сұрағанда Mailcow API кілтін қабылдамады.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>LDAP синхрондауын сұрау үшін Mailcow-қа қосылу мүмкін болмады.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow LDAP синхрондау сұрауына күту уақыты аяқталғанша жауап бермеді.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow LDAP синхрондау сұрауына HTTP {0} кодымен жауап берді.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow LDAP синхрондау сұрауын қабылдамады.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>Тіркелгі жасалды, бірақ Mailcow жәшікті уақытында жасамады.</value>
+  </data>
 </root>

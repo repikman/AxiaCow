@@ -97,7 +97,9 @@ internal sealed class SearchUsersQueryHandler : IRequestHandler<SearchUsersQuery
         Username = entry.Username,
         Name = string.IsNullOrWhiteSpace(entry.DisplayName) ? entry.Email : entry.DisplayName,
         Role = UserRoles.User,
-        Dn = entry.Dn
+        Dn = entry.Dn,
+        Locked = entry.IsDisabled,
+        PasswordNeverExpires = entry.PasswordNeverExpires
     };
 
     private static string BuildLdapUserSearchFilter(string query)

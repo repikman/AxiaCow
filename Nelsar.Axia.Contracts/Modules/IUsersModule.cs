@@ -32,6 +32,11 @@ public interface IUsersModule : IOpencoreModule
     /// </summary>
     Task<UserAttributesDto?> GetAttributesAsync(Guid id, CancellationToken cancellationToken = default);
 
+    /// <summary>Null when there is no such account.</summary>
+    Task<UserMailcowAliasesDto?> GetMailcowAliasesAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task<MailcowSyncAvailabilityDto> GetMailcowSyncAvailabilityAsync(CancellationToken cancellationToken = default);
+
     Task<UserDto> CreateAsync(UserCreateRequest request, CancellationToken cancellationToken = default);
 
     Task<UserDto?> UpdateAsync(Guid id, UserUpdateRequest request, CancellationToken cancellationToken = default);

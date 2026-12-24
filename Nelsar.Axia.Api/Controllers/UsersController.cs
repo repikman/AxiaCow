@@ -92,6 +92,17 @@ public class UsersController : ControllerBase
         return Ok(users);
     }
 
+    /// <summary>
+    /// Whether create can ask Mailcow to sync with LDAP. Literal path, so it is not taken as a user id.
+    /// </summary>
+    [HttpGet("mailcow-sync")]
+    [Authorize(Policy = Permissions.UsersCreate)]
+    [ProducesResponseType(typeof(MailcowSyncAvailabilityDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetMailcowSyncAvailability()
+    {
+        return Ok(await _users.GetMailcowSyncAvailabilityAsync());
+    }
+
     [HttpGet("{id}")]
     [Authorize(Policy = Permissions.UsersRead)]
     [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
@@ -119,6 +130,22 @@ public class UsersController : ControllerBase
         if (attributes == null) return NotFound();
 
         return Ok(attributes);
+    }
+
+    /// <summary>
+    /// Aliases Mailcow currently delivers to this account's mailbox. Separate from
+    /// <see cref="GetById"/> so listing users does not call Mailcow.
+    /// </summary>
+    [HttpGet("{id}/mailcow-aliases")]
+    [Authorize(Policy = Permissions.UsersUpdate)]
+    [ProducesResponseType(typeof(UserMailcowAliasesDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetMailcowAliases(Guid id)
+    {
+        var aliases = await _users.GetMailcowAliasesAsync(id);
+        if (aliases == null) return NotFound();
+
+        return Ok(aliases);
     }
 
     [HttpPost]

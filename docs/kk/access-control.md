@@ -37,6 +37,7 @@ description: "Nelsar.Axia жүйесіндегі рөлдерге негізде
 | `computers.manage` | Компьютер тіркелгілерін жасау, атауын өзгерту, жылжыту, қосу/өшіру және жою. |
 | `audit.read` | Аудит журналын оқу. |
 | `providers.manage` | Дерекқорда сақталған каталогтарды басқару. |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | Сұрау жиілігін шектеу (rate-limit) баптауларын оқу және өзгерту. |
 | `roles.manage` | Рөл сәйкестіктерін және әр рөлдің не істей алатынын өңдеу. **Іс жүзінде root құқығы**: оған ие болған кез келген адам өзіне қалған барлық рұқсатты бере алады. |
 
@@ -61,7 +62,7 @@ description: "Nelsar.Axia жүйесіндегі рөлдерге негізде
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 Ескертпелер:
 

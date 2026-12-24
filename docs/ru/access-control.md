@@ -39,6 +39,7 @@ description: >-
 | `audit.read` | Читать журнал аудита. |
 | `providers.manage` | Управлять каталогами, хранящимися в базе данных. |
 | `ratelimits.manage` | Читать и изменять настройки ограничения частоты запросов. |
+| `mailcow.manage` | Читать, изменять и проверять подключение к API Mailcow. Ключ никогда не возвращается. |
 | `roles.manage` | Изменять сопоставления ролей и разрешения каждой роли. **Фактически права root**: тот, кто им обладает, может выдать себе всё остальное. |
 
 `GET /api/v1/me/permissions` возвращает текущий набор разрешений вызывающего пользователя.
@@ -62,7 +63,7 @@ description: >-
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 Примечания:
 

@@ -144,8 +144,10 @@ curl -s http://localhost:5063/api/v1/users/search?filter=petrov \
 | GET | `/users/search` | `users.read` | 分页；`filter` 匹配 mail、姓名、uid、sAMAccountName、UPN |
 | GET | `/users/{id}` | `users.read` | 单个用户 |
 | GET | `/users/{id}/attributes` | `users.read` | `{ id, dn, attributes: [{ name, values, isBinary, isRedacted }] }` |
-| POST | `/users` | `users.create` | `{ email, name, password }` → `201` |
-| PUT | `/users/{id}` | `users.update` | `{ name, email?, password? }` → `200` |
+| GET | `/users/{id}/mailcow-aliases` | `users.update` | `{ available, mailbox, aliases, message }` |
+| GET | `/users/mailcow-sync` | `users.create` | `{ available, message }` |
+| POST | `/users` | `users.create` | `{ email, name, password, syncMailcow? }` → `201` |
+| PUT | `/users/{id}` | `users.update` | `{ name, email?, password?, locked?, passwordNeverExpires?, aliases? }` → `200` |
 | DELETE | `/users/{id}` | `users.delete` | `204` |
 | POST | `/users/bulk/sync` | `users.bulk` (+ create/update) | 行数组 → `207`，包含每行的处理结果 |
 | POST | `/users/bulk` | `users.bulk` (+ create/update) | 行数组 → `202 { jobId }` |
@@ -155,7 +157,7 @@ curl -s http://localhost:5063/api/v1/users/search?filter=petrov \
 用户：
 
 ```json
-{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ] }
+{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ], "locked": false, "passwordNeverExpires": false }
 ```
 
 批量操作行：`{ "operation": "create" | "update", "email", "name", "password"?, "newEmail"? }`。
@@ -263,6 +265,14 @@ curl -s http://localhost:5063/api/v1/users/search?filter=petrov \
 | GET | `/rate-limit-settings/{policyName}` | `ratelimits.manage` | |
 | PUT | `/rate-limit-settings/{policyName}` | `ratelimits.manage` | `{ permitLimit ≥ 1, windowSeconds ≥ 1, queueLimit ≥ 0, enabled }` |
 
+
+### Mailcow
+
+| Method | Path | Permission | |
+| --- | --- | --- | --- |
+| GET | `/mailcow/settings` | `mailcow.manage` | `{ baseUrl, apiKeySet, skipTlsVerify, timeoutSeconds, enabled }` |
+| PUT | `/mailcow/settings` | `mailcow.manage` | `{ baseUrl, apiKey?, skipTlsVerify, timeoutSeconds, enabled }` |
+| POST | `/mailcow/settings/test` | `mailcow.manage` | `{ success, statusCode, message }` |
 ### 审计
 
 | 方法 | 路径 | 权限 | |

@@ -39,6 +39,7 @@ description: >-
 | `computers.manage` | إنشاء حسابات أجهزة الكمبيوتر، وإعادة تسميتها، ونقلها، وتمكينها/تعطيلها، وحذفها. |
 | `audit.read` | قراءة سجل التدقيق. |
 | `providers.manage` | إدارة الأدلة المخزّنة في قاعدة البيانات. |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | قراءة إعدادات حدود المعدّل وتغييرها. |
 | `roles.manage` | تعديل تعيينات الأدوار وما يُسمح لكل دور بفعله. **بمثابة صلاحية جذر فعليًا**: من يملكها يمكنه منح نفسه كل الصلاحيات الأخرى. |
 
@@ -63,7 +64,7 @@ description: >-
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 ملاحظات:
 

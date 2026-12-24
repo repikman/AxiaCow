@@ -135,6 +135,14 @@ export function UserDetailDialog({
           <div>
             <Badge tone={roleTone(user.role)}>{user.role}</Badge>
           </div>
+          <div className="k">{t("users.columnState")}</div>
+          <div>
+            <Badge tone={user.locked ? "danger" : "success"}>
+              {user.locked ? t("users.stateLocked") : t("users.stateActive")}
+            </Badge>
+          </div>
+          <div className="k">{t("users.passwordNeverExpires")}</div>
+          <div>{user.passwordNeverExpires ? t("common.enabled") : t("common.disabled")}</div>
           <div className="k">DN</div>
           <div className="cell-mono" style={{ fontSize: "11.5px" }}>
             {user.dn || "—"}

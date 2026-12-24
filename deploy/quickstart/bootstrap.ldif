@@ -24,6 +24,7 @@ description: Ordinary employees
 
 dn: uid=admin.demo,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: admin.demo
 cn: Aigerim Admin
 sn: Admin
@@ -31,9 +32,11 @@ givenName: Aigerim
 displayName: Aigerim Admin
 mail: admin.demo@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 dn: uid=creator.demo,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: creator.demo
 cn: Chingiz Creator
 sn: Creator
@@ -41,9 +44,11 @@ givenName: Chingiz
 displayName: Chingiz Creator
 mail: creator.demo@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 dn: uid=editor.demo,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: editor.demo
 cn: Elena Editor
 sn: Editor
@@ -51,9 +56,11 @@ givenName: Elena
 displayName: Elena Editor
 mail: editor.demo@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 dn: uid=user.demo,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: user.demo
 cn: Ulan User
 sn: User
@@ -61,11 +68,13 @@ givenName: Ulan
 displayName: Ulan User
 mail: user.demo@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 # --- Accounts to manage -------------------------------------------------------------------------
 
 dn: uid=ivan.petrov,ou=staff,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: ivan.petrov
 cn: Ivan Petrov
 sn: Petrov
@@ -73,9 +82,11 @@ givenName: Ivan
 displayName: Ivan Petrov
 mail: ivan.petrov@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 dn: uid=aliya.nurlanova,ou=staff,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: aliya.nurlanova
 cn: Aliya Nurlanova
 sn: Nurlanova
@@ -83,9 +94,11 @@ givenName: Aliya
 displayName: Aliya Nurlanova
 mail: aliya.nurlanova@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 dn: uid=maria.garcia,ou=staff,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: maria.garcia
 cn: Maria Garcia
 sn: Garcia
@@ -93,9 +106,11 @@ givenName: Maria
 displayName: Maria Garcia
 mail: maria.garcia@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 dn: uid=john.smith,ou=staff,ou=people,dc=example,dc=org
 objectClass: inetOrgPerson
+objectClass: axiaAccountFlags
 uid: john.smith
 cn: John Smith
 sn: Smith
@@ -103,6 +118,7 @@ givenName: John
 displayName: John Smith
 mail: john.smith@example.org
 userPassword: Axia-Demo-1
+userAccountControl: 512
 
 # --- Groups mapped to roles in docker-compose.yml ------------------------------------------------
 

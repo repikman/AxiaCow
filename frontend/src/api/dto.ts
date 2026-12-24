@@ -39,6 +39,11 @@ export interface PagedResponse<T> {
   isComplete: boolean;
 }
 
+/** AuthOptionsResponse (GET /api/v1/auth/options). */
+export interface AuthOptionsDto {
+  allowSelfRegistration: boolean;
+}
+
 /** UserDto. Email/Username/Dn are strings that can be empty but are never absent. */
 export interface UserDto {
   id: Uuid;
@@ -49,6 +54,8 @@ export interface UserDto {
   role: UserRole;
   dn: string;
   groups: string[];
+  locked: boolean;
+  passwordNeverExpires: boolean;
 }
 
 /** UserListingResponse (GET /api/v1/users). */
@@ -77,6 +84,14 @@ export interface UserCreateRequest {
   email: string;
   name: string;
   password: string;
+  /** Ask Mailcow to sync with LDAP now and wait for the mailbox. */
+  syncMailcow?: boolean | undefined;
+}
+
+/** MailcowSyncAvailabilityDto. */
+export interface MailcowSyncAvailabilityDto {
+  available: boolean;
+  message: string | null;
 }
 
 /** UserUpdateRequest: an empty password is not sent at all — that is what "leave it alone" means. */
@@ -84,6 +99,18 @@ export interface UserUpdateRequest {
   name: string;
   email?: string | undefined;
   password?: string | undefined;
+  locked?: boolean | undefined;
+  passwordNeverExpires?: boolean | undefined;
+  /** The aliases that should deliver to this mailbox. Omitted leaves Mailcow unchanged. */
+  aliases?: string[] | undefined;
+}
+
+/** UserMailcowAliasesDto. */
+export interface UserMailcowAliasesDto {
+  available: boolean;
+  mailbox: string | null;
+  aliases: string[];
+  message: string | null;
 }
 
 /** BulkOperationStatus.*. */
@@ -296,6 +323,39 @@ export interface RateLimitUpsertRequest {
   enabled: boolean;
 }
 
+/** MailcowSettingsDto. The API key is never returned. */
+export interface MailcowSettingsDto {
+  baseUrl: string;
+  apiKeySet: boolean;
+  skipTlsVerify: boolean;
+  timeoutSeconds: number;
+  enabled: boolean;
+}
+
+/** MailcowSettingsUpdateRequest. An empty apiKey keeps the stored key. */
+export interface MailcowSettingsUpdateRequest {
+  baseUrl: string;
+  apiKey: string;
+  skipTlsVerify: boolean;
+  timeoutSeconds: number;
+  enabled: boolean;
+}
+
+/** MailcowConnectionTestRequest. Omitted fields use the stored settings. */
+export interface MailcowConnectionTestRequest {
+  baseUrl?: string;
+  apiKey?: string;
+  skipTlsVerify?: boolean;
+  timeoutSeconds?: number;
+}
+
+/** MailcowConnectionTestDto. */
+export interface MailcowConnectionTestDto {
+  success: boolean;
+  statusCode: number | null;
+  message: string;
+}
+
 /** AuditEventDto. */
 export interface AuditEventDto {
   id: Uuid;
@@ -337,6 +397,7 @@ export type Permission =
   | "audit.read"
   | "providers.manage"
   | "ratelimits.manage"
+  | "mailcow.manage"
   | "roles.manage";
 
 export const PERMISSIONS: readonly Permission[] = [
@@ -356,6 +417,7 @@ export const PERMISSIONS: readonly Permission[] = [
   "audit.read",
   "providers.manage",
   "ratelimits.manage",
+  "mailcow.manage",
   "roles.manage",
 ];
 

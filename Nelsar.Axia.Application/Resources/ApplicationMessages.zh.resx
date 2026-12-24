@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>在创建新帐户的位置已存在同名条目。请为该帐户使用其他名称。</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>不能锁定自己的帐户。</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>此目录无法存储帐户锁定或“密码永不过期”标志。</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>该帐户仍因其他原因不可用，例如帐户已过期。</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow 已响应 API 请求。</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow 返回了 HTTP {0}。</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow 拒绝了该 API 密钥。</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>无法通过该地址访问 Mailcow。</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow 在超时前没有响应。</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>测试连接前请填写 Mailcow 地址。</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>尚未保存 Mailcow API 密钥。请输入密钥后再测试连接。</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>该帐户没有邮箱地址，因此无法管理 Mailcow 别名。</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>Mailcow 连接已关闭或不完整。管理员可在“管理 → Mailcow”中设置。</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>别名不能与邮箱地址相同。</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>读取或更改别名时，Mailcow 拒绝了该 API 密钥。</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>无法访问 Mailcow 以读取或更改别名。</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow 在超时前没有响应别名请求。</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow 对别名请求返回了 HTTP {0}。</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow 拒绝了别名更改。</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>请求 LDAP 同步时，Mailcow 拒绝了该 API 密钥。</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>无法访问 Mailcow 以请求 LDAP 同步。</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow 在超时前没有响应 LDAP 同步请求。</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow 对 LDAP 同步请求返回了 HTTP {0}。</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow 拒绝了 LDAP 同步请求。</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>帐户已创建，但 Mailcow 未能及时创建邮箱。</value>
+  </data>
 </root>

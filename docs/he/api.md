@@ -146,8 +146,10 @@ curl -s http://localhost:5063/api/v1/users/search?filter=petrov \
 | GET | `/users/search` | `users.read` | מדופדף; `filter` מותאם מול mail, שמות, uid, sAMAccountName, UPN |
 | GET | `/users/{id}` | `users.read` | משתמש אחד |
 | GET | `/users/{id}/attributes` | `users.read` | `{ id, dn, attributes: [{ name, values, isBinary, isRedacted }] }` |
-| POST | `/users` | `users.create` | `{ email, name, password }` → `201` |
-| PUT | `/users/{id}` | `users.update` | `{ name, email?, password? }` → `200` |
+| GET | `/users/{id}/mailcow-aliases` | `users.update` | `{ available, mailbox, aliases, message }` |
+| GET | `/users/mailcow-sync` | `users.create` | `{ available, message }` |
+| POST | `/users` | `users.create` | `{ email, name, password, syncMailcow? }` → `201` |
+| PUT | `/users/{id}` | `users.update` | `{ name, email?, password?, locked?, passwordNeverExpires?, aliases? }` → `200` |
 | DELETE | `/users/{id}` | `users.delete` | `204` |
 | POST | `/users/bulk/sync` | `users.bulk` (+ create/update) | מערך שורות → `207` עם תוצאות לכל שורה |
 | POST | `/users/bulk` | `users.bulk` (+ create/update) | מערך שורות → `202 { jobId }` |
@@ -157,7 +159,7 @@ curl -s http://localhost:5063/api/v1/users/search?filter=petrov \
 משתמש:
 
 ```json
-{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ] }
+{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ], "locked": false, "passwordNeverExpires": false }
 ```
 
 שורת אצווה (Bulk row): `{ "operation": "create" | "update", "email", "name", "password"?, "newEmail"? }`.
@@ -265,6 +267,14 @@ curl -s http://localhost:5063/api/v1/users/search?filter=petrov \
 | GET | `/rate-limit-settings/{policyName}` | `ratelimits.manage` | |
 | PUT | `/rate-limit-settings/{policyName}` | `ratelimits.manage` | `{ permitLimit ≥ 1, windowSeconds ≥ 1, queueLimit ≥ 0, enabled }` |
 
+
+### Mailcow
+
+| Method | Path | Permission | |
+| --- | --- | --- | --- |
+| GET | `/mailcow/settings` | `mailcow.manage` | `{ baseUrl, apiKeySet, skipTlsVerify, timeoutSeconds, enabled }` |
+| PUT | `/mailcow/settings` | `mailcow.manage` | `{ baseUrl, apiKey?, skipTlsVerify, timeoutSeconds, enabled }` |
+| POST | `/mailcow/settings/test` | `mailcow.manage` | `{ success, statusCode, message }` |
 ### ביקורת (Audit)
 
 | שיטה | נתיב | הרשאה | |

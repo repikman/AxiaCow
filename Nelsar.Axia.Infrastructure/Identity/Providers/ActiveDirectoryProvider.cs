@@ -137,7 +137,8 @@ internal class ActiveDirectoryProvider : ILdapProvider
                     .ToArray(),
                 IsPrivileged = entry.IsPrivileged,
                 IsServiceAccount = entry.IsServiceAccount,
-                IsDisabled = entry.IsDisabled
+                IsDisabled = entry.IsDisabled,
+                PasswordNeverExpires = entry.PasswordNeverExpires
             };
         }
         catch (Exception ex)
@@ -202,6 +203,37 @@ internal class ActiveDirectoryProvider : ILdapProvider
 
         user.Save();
         _logger.LogInformation("AD user updated: {Dn}", LogMask.DistinguishedName(distinguishedName));
+    }
+
+    public void SetUserAccountFlags(string distinguishedName, bool? locked, bool? passwordNeverExpires)
+    {
+        if (locked is null && passwordNeverExpires is null)
+            return;
+
+        using var context = CreateContext();
+        using var user = UserPrincipal.FindByIdentity(context, IdentityType.DistinguishedName, distinguishedName)
+            ?? throw new DomainNotFoundException(ApplicationMessages.UserNotFoundInAd());
+
+        if (locked is not null)
+            user.Enabled = !locked.Value;
+
+        if (passwordNeverExpires is not null)
+            user.PasswordNeverExpires = passwordNeverExpires.Value;
+
+        user.Save();
+
+        if (locked == false)
+        {
+            using var again = UserPrincipal.FindByIdentity(context, IdentityType.DistinguishedName, distinguishedName)
+                ?? throw new DomainNotFoundException(ApplicationMessages.UserNotFoundInAd());
+            if (again.Enabled == false
+                || again.AccountExpirationDate is { } expires && expires <= DateTime.UtcNow)
+            {
+                throw new DomainValidationException(ApplicationMessages.AccountStillUnavailable());
+            }
+        }
+
+        _logger.LogInformation("AD user account flags updated: {Dn}", LogMask.DistinguishedName(distinguishedName));
     }
 
     public bool DeleteUser(string distinguishedName)
@@ -325,7 +357,8 @@ internal class ActiveDirectoryProvider : ILdapProvider
         // The same two Active Directory states StandardLdapProvider.IsSwitchedOff reads from
         // userAccountControl and accountExpires; UserPrincipal reports both, the expiry in UTC.
         IsDisabled = user.Enabled == false
-                     || user.AccountExpirationDate is { } expires && expires <= DateTime.UtcNow
+                     || user.AccountExpirationDate is { } expires && expires <= DateTime.UtcNow,
+        PasswordNeverExpires = user.PasswordNeverExpires
     };
 
     /// <summary>adminCount, which UserPrincipal does not surface; SDProp's mark on the protected.</summary>

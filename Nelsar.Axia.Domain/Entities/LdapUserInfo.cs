@@ -41,4 +41,10 @@ public sealed class LdapUserInfo
     /// administrator deletes it or switches it back on.
     /// </summary>
     public bool IsDisabled { get; init; }
+
+    /// <summary>
+    /// Active Directory <c>DONT_EXPIRE_PASSWD</c> (userAccountControl bit 0x10000). False when
+    /// the directory has no such flag, including a plain OpenLDAP entry.
+    /// </summary>
+    public bool PasswordNeverExpires { get; init; }
 }

@@ -107,4 +107,16 @@
     <value>The regular expression takes too long on this text. Simplify it — nested repetition such as (a+)+ is the usual cause — or paste fewer lines.</value>
     <comment>The name generator's regular expression took too long over the pasted text.</comment>
   </data>
+  <data name="MailcowTimeoutOutOfRange" xml:space="preserve">
+    <value>The Mailcow timeout must be between {1} and {2} seconds (got {0}).</value>
+  </data>
+  <data name="MailcowBaseUrlInvalid" xml:space="preserve">
+    <value>The Mailcow address must be an http or https URL without credentials.</value>
+  </data>
+  <data name="MailcowApiKeyRequired" xml:space="preserve">
+    <value>A Mailcow API key is required before the connection can be enabled.</value>
+  </data>
+  <data name="MailcowBaseUrlRequired" xml:space="preserve">
+    <value>A Mailcow address is required before the connection can be enabled.</value>
+  </data>
 </root>

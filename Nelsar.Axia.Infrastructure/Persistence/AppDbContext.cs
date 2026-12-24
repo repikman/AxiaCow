@@ -20,6 +20,7 @@ public class AppDbContext : DbContext, IAppDbContext
     public DbSet<Provider> Providers => Set<Provider>();
     public DbSet<RoleMapping> RoleMappings => Set<RoleMapping>();
     public DbSet<RateLimitSettings> RateLimitSettings => Set<RateLimitSettings>();
+    public DbSet<MailcowSettings> MailcowSettings => Set<MailcowSettings>();
     public DbSet<UserLookupEntry> UserLookups => Set<UserLookupEntry>();
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
 

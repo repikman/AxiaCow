@@ -60,6 +60,15 @@ export function UserTable({ items, perms, onSelect, onEdit, onDelete }: UserTabl
       cell: (user) => <Badge tone={roleTone(user.role)}>{user.role}</Badge>,
     },
     {
+      key: "state",
+      header: t("users.columnState"),
+      cell: (user) => (
+        <Badge tone={user.locked ? "danger" : "success"}>
+          {user.locked ? t("users.stateLocked") : t("users.stateActive")}
+        </Badge>
+      ),
+    },
+    {
       key: "actions",
       className: "row-actions",
       cell: (user) => (

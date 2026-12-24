@@ -94,4 +94,16 @@
   <data name="PatternRegexTooSlow" xml:space="preserve">
     <value>Der reguläre Ausdruck braucht für diesen Text zu lange. Vereinfachen Sie ihn – verschachtelte Wiederholungen wie (a+)+ sind die übliche Ursache – oder fügen Sie weniger Zeilen ein.</value>
   </data>
+  <data name="MailcowTimeoutOutOfRange" xml:space="preserve">
+    <value>Das Mailcow-Zeitlimit muss zwischen {1} und {2} Sekunden liegen (angegeben: {0}).</value>
+  </data>
+  <data name="MailcowBaseUrlInvalid" xml:space="preserve">
+    <value>Die Mailcow-Adresse muss eine http- oder https-URL ohne Anmeldedaten sein.</value>
+  </data>
+  <data name="MailcowApiKeyRequired" xml:space="preserve">
+    <value>Bevor die Verbindung eingeschaltet werden kann, ist ein Mailcow-API-Schlüssel erforderlich.</value>
+  </data>
+  <data name="MailcowBaseUrlRequired" xml:space="preserve">
+    <value>Bevor die Verbindung eingeschaltet werden kann, ist eine Mailcow-Adresse erforderlich.</value>
+  </data>
 </root>

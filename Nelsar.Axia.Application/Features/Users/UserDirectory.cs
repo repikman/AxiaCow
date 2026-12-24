@@ -176,7 +176,9 @@ internal sealed class UserDirectory
             Name = name,
             Role = UserRoles.User,
             Dn = entry.Dn,
-            Groups = entry.Groups
+            Groups = entry.Groups,
+            Locked = entry.IsDisabled,
+            PasswordNeverExpires = entry.PasswordNeverExpires
         };
     }
 

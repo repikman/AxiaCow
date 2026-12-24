@@ -206,7 +206,7 @@ ADUC oder `dsacls`), und wählen Sie dabei nur das aus, was Sie verwenden:
 | Funktion | Delegierung auf den verwalteten OUs |
 | --- | --- |
 | Alles lesen | Standard-Leserecht für *Authentifizierte Benutzer* genügt |
-| Benutzer bearbeiten | Schreibrecht für `displayName`, `mail` auf Benutzerobjekten |
+| Benutzer bearbeiten | Schreibrecht für `displayName`, `mail`, `userAccountControl` auf Benutzerobjekten |
 | Passwörter zurücksetzen | *Kennwort zurücksetzen* auf Benutzerobjekten |
 | Benutzer erstellen / löschen | *Benutzer*- (und *inetOrgPerson*-)Objekte erstellen/löschen |
 | Gruppen | Schreibrecht für `member`, `description`; *Gruppen*-Objekte erstellen/löschen |

@@ -281,4 +281,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>Там, где создаются новые учётные записи, уже есть запись с таким именем. Укажите другое имя.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>Нельзя заблокировать собственную учётную запись.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>Этот каталог не может хранить флаги блокировки и «срок действия пароля не ограничен».</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>Учётная запись по-прежнему недоступна по другой причине, например из-за истёкшего срока действия.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow ответил на запрос API.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow ответил кодом HTTP {0}.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow отклонил ключ API.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>Не удалось достучаться до Mailcow по этому адресу.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow не ответил до истечения таймаута.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>Укажите адрес Mailcow перед проверкой подключения.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>Ключ API Mailcow не сохранён. Введите его, чтобы проверить подключение.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>У этой учётной записи нет адреса почты, поэтому алиасы Mailcow недоступны.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>Подключение к Mailcow выключено или задано не полностью. Администратор может настроить его в разделе «Управление → Mailcow».</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>Алиас не может совпадать с адресом самого ящика.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Mailcow отклонил ключ API при чтении или изменении алиасов.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>Не удалось достучаться до Mailcow, чтобы прочитать или изменить алиасы.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow не ответил на запрос алиасов до истечения таймаута.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow ответил на запрос алиасов кодом HTTP {0}.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow отклонил изменение алиаса.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>Mailcow отклонил ключ API при запросе синхронизации с LDAP.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>Не удалось достучаться до Mailcow, чтобы запросить синхронизацию с LDAP.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow не ответил на запрос синхронизации с LDAP до истечения таймаута.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow ответил на запрос синхронизации с LDAP кодом HTTP {0}.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow отклонил запрос синхронизации с LDAP.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>Учётная запись создана, но Mailcow не успел создать ящик.</value>
+  </data>
 </root>

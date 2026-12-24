@@ -32,6 +32,7 @@ public static class DbInitializer
         await SeedRoleMappingsAsync(db, logger, roleMappings);
         await SeedRateLimitSettingsAsync(db, logger);
         await SeedRolePermissionsAsync(db, logger);
+        await EnsureAdminHoldsTheCatalogueAsync(db, logger);
         await ReportMappingsByNameAsync(db, logger, roleMappings);
         await EnsureAnAdministratorIsMappedAsync(db, roleMappings);
     }
@@ -155,6 +156,34 @@ public static class DbInitializer
 
         await db.SaveChangesAsync();
         logger.LogInformation("Seeded default role permissions for {RoleCount} roles.", grants.Count);
+    }
+
+    /// <summary>
+    /// Admin is not editable and must hold the whole catalogue. The seed writes grants only into
+    /// an empty table, so a permission added later would otherwise never reach an existing
+    /// database — and a freshly migrated database used as a copy target must stay empty of
+    /// grants, which is why this is not a data migration.
+    /// </summary>
+    internal static async Task EnsureAdminHoldsTheCatalogueAsync(IAppDbContext db, ILogger logger)
+    {
+        if (!await db.RolePermissions.AnyAsync())
+            return;
+
+        var held = (await db.RolePermissions.AsNoTracking().ToListAsync())
+            .Where(grant => string.Equals(grant.RoleName, UserRoles.Admin, StringComparison.OrdinalIgnoreCase))
+            .Select(grant => grant.Permission)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var missing = Permissions.All.Where(permission => !held.Contains(permission)).ToList();
+        if (missing.Count == 0)
+            return;
+
+        foreach (var permission in missing)
+            db.RolePermissions.Add(RolePermission.Grant(UserRoles.Admin, permission));
+
+        await db.SaveChangesAsync();
+        logger.LogInformation("Granted Admin the permissions added since this database was seeded: {Permissions}.",
+            string.Join(", ", missing));
     }
 
     /// <summary>

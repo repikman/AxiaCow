@@ -10,6 +10,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Nelsar.Axia.Application.Configuration;
 using Nelsar.Axia.Contracts.Exceptions;
+using Nelsar.Axia.Infrastructure.Identity;
 using Nelsar.Axia.Infrastructure.Identity.Abstractions;
 using Nelsar.Axia.Contracts.Diagnostics;
 
@@ -391,6 +392,8 @@ internal class StandardLdapProvider : ILdapProvider
 
             if (activeDirectory)
                 SwitchOn(conn, dn);
+            else
+                TryEnsureAccountFlags(conn, dn);
         }
         catch
         {
@@ -471,6 +474,201 @@ internal class StandardLdapProvider : ILdapProvider
             }
 
             _logger.LogInformation("LDAP user updated: {Dn}", LogMask.DistinguishedName(target.Value));
+        }
+    }
+
+    public void SetUserAccountFlags(string distinguishedName, bool? locked, bool? passwordNeverExpires)
+    {
+        if (locked is null && passwordNeverExpires is null)
+            return;
+
+        EnsureWriteOperationsSupported();
+
+        var target = DistinguishedName.Create(distinguishedName);
+        using var conn = ConnectOrThrow();
+
+        LdapAttributeSet attrs;
+        try
+        {
+            attrs = ReadAccountFlagAttributes(conn, target.Value);
+        }
+        catch (LdapException ex) when (ex.ResultCode == LdapException.NoSuchObject)
+        {
+            throw new DomainNotFoundException(ApplicationMessages.UserNotFoundInLdap());
+        }
+        catch (LdapException ex)
+        {
+            _logger.LogError(ex, "Error reading LDAP user {Dn} before changing account flags.", LogMask.DistinguishedName(target.Value));
+            throw new DirectoryUnavailableException(ApplicationMessages.DirectoryRejectedUpdate(), ex);
+        }
+
+        var hasUac = AccountControlFlags.TryRead(attrs, out var current);
+        if (!hasUac)
+        {
+            if (IsActiveDirectory(conn) || passwordNeverExpires is not null)
+            {
+                if (!TryEnsureAccountFlags(conn, target.Value))
+                    throw new DomainValidationException(ApplicationMessages.AccountFlagsUnsupported());
+            }
+            else if (locked is not null)
+            {
+                TryEnsureAccountFlags(conn, target.Value);
+            }
+
+            attrs = ReadAccountFlagAttributes(conn, target.Value);
+            hasUac = AccountControlFlags.TryRead(attrs, out current);
+        }
+
+        if (hasUac)
+        {
+            var updated = current;
+            if (locked is not null)
+                updated = AccountControlFlags.WithDisabled(updated, locked.Value);
+            if (passwordNeverExpires is not null)
+                updated = AccountControlFlags.WithPasswordNeverExpires(updated, passwordNeverExpires.Value);
+
+            if (updated != current)
+                ReplaceUserAccountControl(conn, target.Value, updated);
+        }
+        else if (passwordNeverExpires is not null)
+        {
+            throw new DomainValidationException(ApplicationMessages.AccountFlagsUnsupported());
+        }
+
+        if (locked is not null)
+            ApplyDirectoryLockFallback(conn, target.Value, attrs, locked.Value, usedAccountControl: hasUac);
+
+        if (locked == false)
+        {
+            var again = ReadAccountFlagAttributes(conn, target.Value);
+            if (IsSwitchedOff(again, DateTimeOffset.UtcNow))
+                throw new DomainValidationException(ApplicationMessages.AccountStillUnavailable());
+        }
+
+        _logger.LogInformation("LDAP user account flags updated: {Dn}", LogMask.DistinguishedName(target.Value));
+    }
+
+    private static LdapAttributeSet ReadAccountFlagAttributes(LdapConnection conn, string dn) =>
+        conn.Read(dn, ["userAccountControl", "accountExpires", "pwdAccountLockedTime", "loginDisabled", "objectClass"])
+            .GetAttributeSet();
+
+    /// <summary>
+    /// Writes NORMAL_ACCOUNT onto an entry that has no userAccountControl yet. OpenLDAP needs the
+    /// auxiliary class from the fork schema; Active Directory user objects already carry the
+    /// attribute. False when the directory refused, so a caller can fall back or report that the
+    /// flags are unsupported.
+    /// </summary>
+    private bool TryEnsureAccountFlags(LdapConnection conn, string dn)
+    {
+        try
+        {
+            var attrs = ReadAccountFlagAttributes(conn, dn);
+            if (AccountControlFlags.TryRead(attrs, out _))
+                return true;
+
+            var mods = new List<LdapModification>();
+            if (!HasObjectClass(attrs, AccountControlFlags.AuxiliaryObjectClass) && !IsActiveDirectory(conn))
+            {
+                mods.Add(new LdapModification(LdapModification.Add,
+                    new LdapAttribute("objectClass", AccountControlFlags.AuxiliaryObjectClass)));
+            }
+
+            mods.Add(new LdapModification(LdapModification.Add,
+                new LdapAttribute("userAccountControl", AccountControlFlags.Format(AccountControlFlags.NormalAccount))));
+
+            conn.Modify(dn, [.. mods]);
+            return true;
+        }
+        catch (LdapException ex)
+        {
+            _logger.LogDebug(ex, "Could not attach account flags to {Dn}.", LogMask.DistinguishedName(dn));
+            return false;
+        }
+    }
+
+    private static bool HasObjectClass(LdapAttributeSet attrs, string objectClass)
+    {
+        if (!attrs.TryGetValue("objectClass", out var attr))
+            return false;
+
+        return (attr.StringValueArray ?? []).Contains(objectClass, StringComparer.OrdinalIgnoreCase);
+    }
+
+    private void ReplaceUserAccountControl(LdapConnection conn, string dn, int flags)
+    {
+        try
+        {
+            conn.Modify(dn, new LdapModification(LdapModification.Replace,
+                new LdapAttribute("userAccountControl", AccountControlFlags.Format(flags))));
+        }
+        catch (LdapException ex) when (ex.ResultCode == LdapException.NoSuchObject)
+        {
+            throw new DomainNotFoundException(ApplicationMessages.UserNotFoundInLdap());
+        }
+        catch (LdapException ex)
+        {
+            _logger.LogError(ex, "Error writing userAccountControl on {Dn}.", LogMask.DistinguishedName(dn));
+            throw new DirectoryUnavailableException(ApplicationMessages.DirectoryRejectedUpdate(), ex);
+        }
+    }
+
+    /// <summary>
+    /// OpenLDAP password-policy permanent lock, and eDirectory loginDisabled, for directories
+    /// that do not store userAccountControl. When userAccountControl was written, unlocking still
+    /// clears these so a previously locked OpenLDAP account actually becomes usable.
+    /// </summary>
+    private void ApplyDirectoryLockFallback(
+        LdapConnection conn,
+        string dn,
+        LdapAttributeSet attrs,
+        bool locked,
+        bool usedAccountControl)
+    {
+        var ppolicyLocked = string.Equals(Get(attrs, "pwdAccountLockedTime").Trim(), PermanentLockTime, StringComparison.Ordinal);
+        var loginDisabled = string.Equals(Get(attrs, "loginDisabled").Trim(), "TRUE", StringComparison.OrdinalIgnoreCase);
+
+        try
+        {
+            if (locked)
+            {
+                if (usedAccountControl)
+                    return;
+
+                try
+                {
+                    conn.Modify(dn, new LdapModification(LdapModification.Replace,
+                        new LdapAttribute("pwdAccountLockedTime", PermanentLockTime)));
+                    return;
+                }
+                catch (LdapException)
+                {
+                    conn.Modify(dn, new LdapModification(LdapModification.Replace,
+                        new LdapAttribute("loginDisabled", "TRUE")));
+                    return;
+                }
+            }
+
+            if (ppolicyLocked)
+            {
+                conn.Modify(dn, new LdapModification(LdapModification.Delete,
+                    new LdapAttribute("pwdAccountLockedTime")));
+            }
+
+            if (loginDisabled)
+            {
+                conn.Modify(dn, new LdapModification(LdapModification.Replace,
+                    new LdapAttribute("loginDisabled", "FALSE")));
+            }
+        }
+        catch (LdapException ex) when (!usedAccountControl)
+        {
+            _logger.LogError(ex, "Error changing the directory lock on {Dn}.", LogMask.DistinguishedName(dn));
+            throw new DomainValidationException(ApplicationMessages.AccountFlagsUnsupported());
+        }
+        catch (LdapException ex)
+        {
+            _logger.LogError(ex, "Error clearing a directory lock on {Dn}.", LogMask.DistinguishedName(dn));
+            throw new DirectoryUnavailableException(ApplicationMessages.DirectoryRejectedUpdate(), ex);
         }
     }
 
@@ -1787,7 +1985,9 @@ internal class StandardLdapProvider : ILdapProvider
             Groups = namedBy is null ? memberOf : MergeGroups(memberOf, namedBy),
             IsPrivileged = IsMarkedPrivileged(attrs) || inProtectedGroup,
             IsServiceAccount = IsServiceAccount(entry.Dn, attrs),
-            IsDisabled = IsSwitchedOff(attrs, DateTimeOffset.UtcNow)
+            IsDisabled = IsSwitchedOff(attrs, DateTimeOffset.UtcNow),
+            PasswordNeverExpires = AccountControlFlags.TryRead(attrs, out var flags)
+                && AccountControlFlags.NeverExpires(flags)
         };
     }
 

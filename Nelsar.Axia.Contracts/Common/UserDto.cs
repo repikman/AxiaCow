@@ -31,6 +31,17 @@ public class UserDto
     public string[] Groups { get; set; } = [];
 
     /// <summary>
+    /// The directory has switched the account off: disabled, locked, or expired. A locked
+    /// account cannot sign in. See <c>LdapUserInfo.IsDisabled</c>.
+    /// </summary>
+    public bool Locked { get; set; }
+
+    /// <summary>
+    /// Active Directory "password never expires" (<c>userAccountControl</c> bit 0x10000).
+    /// </summary>
+    public bool PasswordNeverExpires { get; set; }
+
+    /// <summary>
     /// The value this account is addressed by when talking to the directory, and the one its
     /// <see cref="Id"/> derives from — the mail attribute when there is one, the login
     /// otherwise. Both match the portable user search filter, so either reaches the entry.

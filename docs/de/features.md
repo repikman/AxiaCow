@@ -44,7 +44,8 @@ den Endpunkten finden Sie in der Referenz zur [REST-API](api.md).
 
 **Selbstregistrierung**: `POST /api/v1/auth/register` legt ein Verzeichniskonto für einen nicht
 authentifizierten Aufrufer an. Deaktiviert, sofern nicht `Auth:AllowSelfRegistration=true` gesetzt
-ist. Lassen Sie es deaktiviert.
+ist. Lassen Sie es deaktiviert. Dieser Fork blendet den Tab „Registrieren“ auf der Anmeldeseite
+aus, solange die Einstellung aus ist. Die Konsole liest dazu `GET /api/v1/auth/options`.
 
 ## Benutzer
 
@@ -77,7 +78,7 @@ als Mitglied führt (siehe [Gruppenmitgliedschaft](directories.md#gruppenmitglie
 
 **Bearbeiten** ändert `displayName`, `mail` und/oder das Passwort. Der Anmeldename (RDN, `uid`)
 ändert sich nicht mit der E-Mail-Adresse. Eine neue E-Mail-Adresse darf keinem anderen Konto
-gehören.
+gehören. Dasselbe Formular kann das Konto sperren und „Kennwort läuft nie ab“ setzen oder löschen.
 
 **Geschützte Ziele**: Bearbeiten, Zurücksetzen des Passworts und Löschen eines Kontos werden
 verweigert, wenn es mehr Rechte besitzt als Sie, im Verzeichnis privilegiert ist oder das Bind-Konto

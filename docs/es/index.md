@@ -10,9 +10,9 @@ description: >-
   auditoría y aprovisionamiento masivo.
 ---
 
-# Nelsar.Axia — consola web y API REST de código abierto para Active Directory y LDAP
+# AxiaCow — consola web y API REST de código abierto para Active Directory y LDAP
 
-**Nelsar.Axia** es una interfaz web autoalojada y una API REST para gestionar **Active Directory**,
+**AxiaCow** es una interfaz web autoalojada y una API REST para gestionar **Active Directory**,
 **Samba AD**, **OpenLDAP** y otros directorios LDAP desde el navegador: usuarios, grupos, unidades organizativas (OU)
 y cuentas de equipo, en varios directorios desde una sola instancia — con acceso basado en roles,
 un registro de auditoría y aprovisionamiento masivo de usuarios.

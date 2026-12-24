@@ -43,6 +43,8 @@ encuentran en la referencia de la [API REST](api.md).
 
 **Autorregistro**: `POST /api/v1/auth/register` crea una cuenta en el directorio para una petición
 no autenticada. Desactivado salvo que `Auth:AllowSelfRegistration=true`. Manténgalo desactivado.
+Este fork también oculta la pestaña de registro en el inicio de sesión mientras el ajuste está
+apagado. La consola lo consulta en `GET /api/v1/auth/options`.
 
 ## Usuarios
 
@@ -75,6 +77,7 @@ usuario que ya tenga otra entrada o que siga figurando como miembro de un `posix
 
 **Editar** modifica `displayName`, `mail` y/o la contraseña. El nombre de inicio de sesión (RDN,
 `uid`) no cambia con el correo electrónico. Un correo nuevo no puede pertenecer a otra cuenta.
+El mismo formulario puede bloquear la cuenta y activar o desactivar «la contraseña nunca caduca».
 
 **Objetivos protegidos**: se deniega editar, restablecer la contraseña o eliminar una cuenta cuando
 tiene más privilegios que usted, es privilegiada en el directorio o es la cuenta de enlace. Consulte

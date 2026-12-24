@@ -184,6 +184,8 @@ uid: <local part>
 | 姓名 | `displayName` |
 | 电子邮箱 | 仅修改 `mail`。RDN 和 `uid` 保持不变，因此登录名不会改变。 |
 | 密码 | 同上 |
+| 锁定 / 解锁 | `userAccountControl` 的 `ACCOUNTDISABLE`（`0x2`）位。其余位保持不变。 |
+| 密码永不过期 | `userAccountControl` 的 `DONT_EXPIRE_PASSWD`（`0x10000`）位 |
 | 删除 | 删除该条目 |
 
 操作账号时始终通过 DN 定位，绝不会再次按登录名或邮箱地址进行搜索。

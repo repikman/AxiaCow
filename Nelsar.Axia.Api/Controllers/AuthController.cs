@@ -1,4 +1,5 @@
 using System.Globalization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Nelsar.Axia.Api.Authorization;
@@ -35,6 +36,23 @@ public class AuthController : ControllerBase
         _options = options.Value;
         _throttle = throttle;
         _rateLimits = rateLimits;
+    }
+
+    /// <summary>
+    /// What the sign-in screen may offer. Anonymous, because the console has to know whether
+    /// to show Register before anyone has signed in. The login rate limit is not applied:
+    /// loading the page must not consume a sign-in attempt.
+    /// </summary>
+    [HttpGet("options")]
+    [AllowAnonymous]
+    [DisableRateLimiting]
+    [ProducesResponseType(typeof(AuthOptionsResponse), StatusCodes.Status200OK)]
+    public IActionResult Options()
+    {
+        return Ok(new AuthOptionsResponse
+        {
+            AllowSelfRegistration = _options.AllowSelfRegistration
+        });
     }
 
     /// <summary>

@@ -2708,7 +2708,7 @@ Permission in brackets. *anon* = no token needed.
 | GET | `/users/{id}` | `users.read` | One user |
 | GET | `/users/{id}/attributes` | `users.read` | `{ id, dn, attributes: [{ name, values, isBinary, isRedacted }] }` |
 | POST | `/users` | `users.create` | `{ email, name, password }` → `201` |
-| PUT | `/users/{id}` | `users.update` | `{ name, email?, password? }` → `200` |
+| PUT | `/users/{id}` | `users.update` | `{ name, email?, password?, locked?, passwordNeverExpires? }` → `200` |
 | DELETE | `/users/{id}` | `users.delete` | `204` |
 | POST | `/users/bulk/sync` | `users.bulk` (+ create/update) | Array of rows → `207` with per-row results |
 | POST | `/users/bulk` | `users.bulk` (+ create/update) | Array of rows → `202 { jobId }` |
@@ -2718,7 +2718,7 @@ Permission in brackets. *anon* = no token needed.
 User:
 
 ```json
-{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ] }
+{ "id": "…", "email": "…", "username": "…", "name": "…", "role": "User", "dn": "…", "groups": [ "…" ], "locked": false, "passwordNeverExpires": false }
 ```
 
 Bulk row: `{ "operation": "create" | "update", "email", "name", "password"?, "newEmail"? }`.

@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>Une entrée portant ce nom existe déjà là où les nouveaux comptes sont créés. Donnez un autre nom au compte.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>Vous ne pouvez pas verrouiller votre propre compte.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>Cet annuaire ne peut pas stocker le verrouillage du compte ni l’indicateur « le mot de passe n’expire jamais ».</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>Le compte reste indisponible pour une autre raison, par exemple parce qu’il a expiré.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow a répondu à la requête d&apos;API.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow a répondu avec le code HTTP {0}.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow a refusé la clé d&apos;API.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>Impossible de joindre Mailcow à cette adresse.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow n&apos;a pas répondu avant l&apos;expiration du délai.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>Saisissez une adresse Mailcow avant de tester la connexion.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>Aucune clé d&apos;API Mailcow n&apos;est enregistrée. Saisissez-en une pour tester la connexion.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>Ce compte n&apos;a pas d&apos;adresse e-mail, les alias Mailcow ne peuvent donc pas être gérés.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>La connexion Mailcow est désactivée ou incomplète. Un administrateur peut la régler dans Gestion → Mailcow.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>Un alias ne peut pas être la même adresse que la boîte.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Mailcow a refusé la clé d&apos;API lors de la lecture ou de la modification des alias.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>Impossible de joindre Mailcow pour lire ou modifier les alias.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow n&apos;a pas répondu à la requête d&apos;alias avant l&apos;expiration du délai.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow a répondu à la requête d&apos;alias avec le code HTTP {0}.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow a refusé la modification d&apos;alias.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>Mailcow a refusé la clé d&apos;API lors de la demande de synchronisation LDAP.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>Impossible de joindre Mailcow pour demander la synchronisation LDAP.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow n&apos;a pas répondu à la demande de synchronisation LDAP avant l&apos;expiration du délai.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow a répondu à la demande de synchronisation LDAP avec le code HTTP {0}.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow a refusé la demande de synchronisation LDAP.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>Le compte a été créé, mais Mailcow n&apos;a pas créé la boîte à temps.</value>
+  </data>
 </root>

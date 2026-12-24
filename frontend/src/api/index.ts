@@ -1,6 +1,7 @@
 import { qs, request, requestNoContent } from "./client";
 import type {
   AuditEventDto,
+  AuthOptionsDto,
   AuthenticateResponse,
   BulkEnqueueResponse,
   BulkOperationResponse,
@@ -17,6 +18,11 @@ import type {
   PatternGeneratorResponse,
   ProviderDto,
   ProviderWriteRequest,
+  MailcowConnectionTestDto,
+  MailcowConnectionTestRequest,
+  MailcowSettingsDto,
+  MailcowSettingsUpdateRequest,
+  MailcowSyncAvailabilityDto,
   RateLimitSettingsDto,
   RateLimitUpsertRequest,
   RoleMappingDto,
@@ -28,6 +34,7 @@ import type {
   UserCreateRequest,
   UserDto,
   UserListingResponse,
+  UserMailcowAliasesDto,
   UserUpdateRequest,
   Uuid,
 } from "./dto";
@@ -74,6 +81,12 @@ export const api = {
         auth: false,
         providerId,
       }),
+    /**
+     * What the sign-in screen may offer. Read before anyone has a token, so the Register tab
+     * appears only when the API will accept a registration.
+     */
+    options: (): Promise<AuthOptionsDto> =>
+      request<AuthOptionsDto>("/api/v1/auth/options", { auth: false }),
   },
 
   users: {
@@ -85,6 +98,14 @@ export const api = {
      */
     getAttributes: (id: Uuid): Promise<UserAttributesDto> =>
       request<UserAttributesDto>(`/api/v1/users/${id}/attributes`),
+    /**
+     * Aliases Mailcow delivers to this mailbox. Separate from getById so the users list does
+     * not call Mailcow, and so a failed Mailcow read does not hide the rest of the form.
+     */
+    getMailcowAliases: (id: Uuid): Promise<UserMailcowAliasesDto> =>
+      request<UserMailcowAliasesDto>(`/api/v1/users/${id}/mailcow-aliases`),
+    getMailcowSyncAvailability: (): Promise<MailcowSyncAvailabilityDto> =>
+      request<MailcowSyncAvailabilityDto>("/api/v1/users/mailcow-sync"),
     search: (query: PageQuery): Promise<PagedResponse<UserDto>> =>
       request<PagedResponse<UserDto>>(`/api/v1/users/search${pageQuery(query)}`),
     create: (payload: UserCreateRequest): Promise<UserDto> =>
@@ -199,6 +220,14 @@ export const api = {
         method: "PUT",
         body: payload,
       }),
+  },
+
+  mailcow: {
+    getSettings: (): Promise<MailcowSettingsDto> => request<MailcowSettingsDto>("/api/v1/mailcow/settings"),
+    updateSettings: (payload: MailcowSettingsUpdateRequest): Promise<MailcowSettingsDto> =>
+      request<MailcowSettingsDto>("/api/v1/mailcow/settings", { method: "PUT", body: payload }),
+    testSettings: (payload: MailcowConnectionTestRequest): Promise<MailcowConnectionTestDto> =>
+      request<MailcowConnectionTestDto>("/api/v1/mailcow/settings/test", { method: "POST", body: payload }),
   },
 
   audit: {

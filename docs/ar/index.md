@@ -11,9 +11,9 @@ description: >-
   مجمع للحسابات.
 ---
 
-# Nelsar.Axia — وحدة تحكم ويب وواجهة REST API مفتوحة المصدر لإدارة Active Directory وLDAP
+# AxiaCow — وحدة تحكم ويب وواجهة REST API مفتوحة المصدر لإدارة Active Directory وLDAP
 
-**Nelsar.Axia** هي واجهة ويب وواجهة REST API مستضافة ذاتيًا لإدارة **Active Directory**
+**AxiaCow** هي واجهة ويب وواجهة REST API مستضافة ذاتيًا لإدارة **Active Directory**
 و**Samba AD** و**OpenLDAP** وأدلة LDAP الأخرى من المتصفح: المستخدمون، والمجموعات، والوحدات التنظيمية (OUs)،
 وحسابات أجهزة الكمبيوتر، عبر عدة أدلة من نسخة واحدة — مع صلاحيات وصول قائمة على الأدوار،
 وسجل تدقيق، وتزويد مجمع للمستخدمين.

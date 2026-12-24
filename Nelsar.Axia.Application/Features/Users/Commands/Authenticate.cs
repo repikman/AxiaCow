@@ -109,7 +109,9 @@ internal sealed class AuthenticateCommandHandler : IRequestHandler<AuthenticateC
             Name = string.IsNullOrWhiteSpace(details.DisplayName) ? username : details.DisplayName,
             Role = role,
             Dn = dn,
-            Groups = details.Groups
+            Groups = details.Groups,
+            Locked = details.IsDisabled,
+            PasswordNeverExpires = details.PasswordNeverExpires
         };
 
         await _directory.RememberAsync(userDto);

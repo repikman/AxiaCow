@@ -33,6 +33,7 @@ description: Nelsar.Axia 中基于角色的访问控制：角色、权限清单�
 | `computers.manage` | 创建、重命名、移动、启用/禁用以及删除计算机账号。 |
 | `audit.read` | 读取审计日志。 |
 | `providers.manage` | 管理存储在数据库中的目录。 |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | 读取和更改速率限制设置。 |
 | `roles.manage` | 编辑角色映射以及每个角色可以执行的操作。**实质上的 root 权限**：持有该权限的人可以为自己授予其他所有权限。 |
 
@@ -57,7 +58,7 @@ description: Nelsar.Axia 中基于角色的访问控制：角色、权限清单�
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 说明：
 

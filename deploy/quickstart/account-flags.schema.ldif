@@ -1,0 +1,12 @@
+# Fork schema: lets the quick-start OpenLDAP store Active Directory account flags on
+# inetOrgPerson entries. Loaded on the first start of an empty directory (see docker-compose.yml).
+# Production Active Directory already has userAccountControl and does not need this file.
+#
+# userAccountControl uses AD's own OID. The auxiliary class uses a private OID reserved for this
+# fork so a later schema merge cannot collide with a vendor class of the same name.
+
+dn: cn=account-flags,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: account-flags
+olcAttributeTypes: ( 1.2.840.113556.1.4.8 NAME 'userAccountControl' DESC 'AD: account flags, 0x2 = disabled, 0x10000 = password never expires' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcObjectClasses: ( 1.3.6.1.4.1.57264.1.1 NAME 'axiaAccountFlags' DESC 'Fork: AD-style account flags on a non-AD person entry' AUXILIARY MAY ( userAccountControl ) )

@@ -72,6 +72,18 @@ public static class DomainMessages
     public static string RateLimitQueueLimitNegative(int value) =>
         Format(nameof(RateLimitQueueLimitNegative), value);
 
+    public static string MailcowBaseUrlInvalid() =>
+        Get(nameof(MailcowBaseUrlInvalid));
+
+    public static string MailcowBaseUrlRequired() =>
+        Get(nameof(MailcowBaseUrlRequired));
+
+    public static string MailcowApiKeyRequired() =>
+        Get(nameof(MailcowApiKeyRequired));
+
+    public static string MailcowTimeoutOutOfRange(int value, int minimum, int maximum) =>
+        Format(nameof(MailcowTimeoutOutOfRange), value, minimum, maximum);
+
     /// <param name="value">The permission that is not in the catalogue.</param>
     public static string PermissionUnknown(string value) =>
         Format(nameof(PermissionUnknown), value);

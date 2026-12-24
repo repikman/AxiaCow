@@ -207,7 +207,7 @@ eligiendo solo lo que utilice:
 | Funcionalidad | Delegación en las OU gestionadas |
 | --- | --- |
 | Leer cualquier dato | basta con el permiso de lectura predeterminado de *Authenticated Users* |
-| Editar usuarios | Escribir `displayName`, `mail` en objetos de usuario |
+| Editar usuarios | Escribir `displayName`, `mail`, `userAccountControl` en objetos de usuario |
 | Restablecer contraseñas | *Restablecer contraseña* (*Reset Password*) en objetos de usuario |
 | Crear / eliminar usuarios | Crear y eliminar objetos *User* (e *inetOrgPerson*) |
 | Grupos | Escribir `member`, `description`; crear y eliminar objetos *Group* |

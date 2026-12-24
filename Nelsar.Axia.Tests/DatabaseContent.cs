@@ -47,6 +47,14 @@ internal static class DatabaseContent
         db.RoleMappings.Add(RoleMapping.Create(null, "cn=axia-editors,ou=groups,dc=example,dc=org", UserRoles.UserEditor, 10));
         db.RolePermissions.Add(RolePermission.Grant(UserRoles.UserEditor, Permissions.UsersUpdate));
         db.RateLimitSettings.Add(RateLimitSettings.Create("auth-login", 5, 60, 0, true));
+        var mailcow = MailcowSettings.CreateEmpty();
+        mailcow.Replace(
+            "https://mail.example.org",
+            EncryptedSecret.FromCipherText("enc:bm9uY2U=:bWFpbGNvdw==:dGFn"),
+            skipTlsVerify: true,
+            timeoutSeconds: 15,
+            enabled: true);
+        db.MailcowSettings.Add(mailcow);
         db.UserLookups.Add(UserLookupEntry.Remember(Guid.NewGuid(), "admin.demo@example.org", Start));
 
         for (var i = 0; i < auditRows; i++)

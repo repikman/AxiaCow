@@ -229,6 +229,8 @@ uid: <local part>
 | Name | `displayName` |
 | E-mail | `mail` only. The RDN and `uid` stay, so the login does not change. |
 | Password | as above |
+| Lock / unlock | `userAccountControl` bit `ACCOUNTDISABLE` (`0x2`). Other bits stay. On OpenLDAP without that attribute, a password-policy lock or eDirectory `loginDisabled`. |
+| Password never expires | `userAccountControl` bit `DONT_EXPIRE_PASSWD` (`0x10000`) |
 | Delete | the entry |
 
 Accounts are always addressed by DN, never by searching for a login or address again.

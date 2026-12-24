@@ -79,6 +79,8 @@ public static class DependencyInjection
         // This layer's own collaborators. Ports they depend on (ILdapService, the repositories)
         // are still Infrastructure's to supply.
         services.AddScoped<UserDirectory>();
+        services.AddScoped<MailcowAliases>();
+        services.AddScoped<MailcowLdapSync>();
         services.AddScoped<UserRoleLabeler>();
         services.AddScoped<GroupDirectory>();
         services.AddScoped<OrganizationalUnitDirectory>();
@@ -101,6 +103,7 @@ public static class DependencyInjection
         services.AddScoped<IRoleMappingsModule, RoleMappingsModule>();
         services.AddScoped<IRolesModule, RolesModule>();
         services.AddScoped<IRateLimitSettingsModule, RateLimitSettingsModule>();
+        services.AddScoped<IMailcowSettingsModule, MailcowSettingsModule>();
         services.AddScoped<IAuditModule, AuditModule>();
 
         // Subscribers to domain events. Publishing them is Infrastructure's job; deciding what

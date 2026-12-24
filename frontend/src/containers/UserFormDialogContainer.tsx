@@ -29,7 +29,18 @@ export function UserFormDialogContainer({
       errors={form.errors}
       submitError={form.submitError}
       isSubmitting={form.isSubmitting}
+      aliases={form.aliases}
+      aliasDraft={form.aliasDraft}
+      aliasError={form.aliasError}
+      aliasesAvailable={form.aliasesAvailable}
+      aliasesLoading={form.aliasesLoading}
+      aliasesMessage={form.aliasesMessage}
+      syncAvailable={form.syncAvailable}
+      syncMessage={form.syncMessage}
       onFieldChange={form.setField}
+      onAliasDraftChange={form.setAliasDraft}
+      onAddAlias={form.addAlias}
+      onRemoveAlias={form.removeAlias}
       onSubmit={form.submit}
       onClose={onClose}
     />

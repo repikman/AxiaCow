@@ -44,6 +44,8 @@ terminaison figurent dans la référence [API REST](api.md).
 
 **Auto-inscription** : `POST /api/v1/auth/register` crée un compte d'annuaire pour un appelant non
 authentifié. Désactivée sauf si `Auth:AllowSelfRegistration=true`. Laissez-la désactivée.
+Ce fork masque aussi l'onglet d'inscription sur la page de connexion tant que ce réglage est
+désactivé. La console le lit via `GET /api/v1/auth/options`.
 
 ## Utilisateurs
 
@@ -77,6 +79,7 @@ membre (voir [appartenance aux groupes](directories.md#group-membership)).
 
 **Modifier** change `displayName`, `mail` et/ou le mot de passe. L'identifiant (RDN, `uid`) ne
 change pas avec l'e-mail. Une nouvelle adresse e-mail ne doit pas appartenir à un autre compte.
+Le même formulaire peut verrouiller le compte et poser ou retirer « le mot de passe n’expire jamais ».
 
 **Cibles protégées** : la modification, la réinitialisation du mot de passe et la suppression d'un
 compte sont refusées lorsqu'il détient plus de droits que vous, qu'il est privilégié dans

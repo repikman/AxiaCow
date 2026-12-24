@@ -252,6 +252,8 @@ uid: <local part>
 | Nom | `displayName` |
 | E-mail | `mail` uniquement. Le RDN et `uid` restent identiques, donc l'identifiant ne change pas. |
 | Mot de passe | comme ci-dessus |
+| Verrouiller / déverrouiller | bit `ACCOUNTDISABLE` (`0x2`) de `userAccountControl`. Les autres bits restent. |
+| Le mot de passe n’expire jamais | bit `DONT_EXPIRE_PASSWD` (`0x10000`) de `userAccountControl` |
 | Suppression | l'entrée |
 
 Les comptes sont toujours adressés par leur DN, jamais en recherchant à nouveau un identifiant ou

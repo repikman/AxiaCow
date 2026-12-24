@@ -28,10 +28,14 @@ namespace Nelsar.Axia.Application.Features.Users.Commands;
 /// and an anonymous RegisterUserCommand — so each states its own rule. If it is not, the
 /// register endpoint should go, and this can then carry the permission like the rest.
 /// </summary>
-internal sealed record CreateUserCommand(string Email, string Name, string Password) : IRequest<UserDto>, IAuditedCommand
+internal sealed record CreateUserCommand(string Email, string Name, string Password, bool SyncMailcow = false)
+    : IRequest<UserDto>, IAuditedCommand
 {
     /// <inheritdoc />
     public string AuditTarget => Email;
+
+    /// <inheritdoc />
+    public string? AuditDescription => SyncMailcow ? "mailcow ldap sync requested" : null;
 }
 
 internal sealed class CreateUserCommandValidator : AbstractValidator<CreateUserCommand>
@@ -51,15 +55,18 @@ internal sealed class CreateUserCommandHandler : IRequestHandler<CreateUserComma
     private readonly ILdapService _ldapService;
     private readonly IDomainEventPublisher _events;
     private readonly UserDirectory _directory;
+    private readonly MailcowLdapSync _mailcowSync;
 
     public CreateUserCommandHandler(
         ILdapService ldapService,
         IDomainEventPublisher events,
-        UserDirectory directory)
+        UserDirectory directory,
+        MailcowLdapSync mailcowSync)
     {
         _ldapService = ldapService;
         _events = events;
         _directory = directory;
+        _mailcowSync = mailcowSync;
     }
 
     public async Task<UserDto> Handle(CreateUserCommand request, CancellationToken cancellationToken)
@@ -69,6 +76,11 @@ internal sealed class CreateUserCommandHandler : IRequestHandler<CreateUserComma
         var existing = await _ldapService.GetUserDetailsAsync(email.Value);
         if (existing != null)
             throw new DomainConflictException(ApplicationMessages.UserAlreadyExistsInDirectory());
+
+        // Refuse before the directory write: a missing Mailcow connection should not leave an
+        // account that the operator asked to import immediately.
+        if (request.SyncMailcow)
+            await _mailcowSync.EnsureReadyAsync(cancellationToken);
 
         await _ldapService.CreateUserAsync(request.Name, email.Value, request.Password);
 
@@ -82,6 +94,12 @@ internal sealed class CreateUserCommandHandler : IRequestHandler<CreateUserComma
 
         await _directory.RememberAsync(userDto);
         await _events.PublishAsync(new UserCreated(userDto.Id, email.Value));
+
+        // After the directory write: a Mailcow failure still leaves a complete Axia account,
+        // and the error tells the operator the mailbox did not appear in time.
+        if (request.SyncMailcow)
+            await _mailcowSync.SyncAndWaitForMailboxAsync(email.Value, cancellationToken);
+
         return userDto;
     }
 }

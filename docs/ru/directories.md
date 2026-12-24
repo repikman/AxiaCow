@@ -246,6 +246,8 @@ uid: <local part>
 | Имя | `displayName` |
 | E-mail | только `mail`. RDN и `uid` сохраняются, поэтому логин не меняется. |
 | Пароль | как описано выше |
+| Блокировка / разблокировка | бит `ACCOUNTDISABLE` (`0x2`) в `userAccountControl`. Остальные биты сохраняются. В OpenLDAP без этого атрибута — блокировка password policy или `loginDisabled` в eDirectory. |
+| Срок действия пароля не ограничен | бит `DONT_EXPIRE_PASSWD` (`0x10000`) в `userAccountControl` |
 | Удаление | сама запись |
 
 Обращение к учётным записям всегда идёт по DN, а не через повторный поиск по логину или адресу.

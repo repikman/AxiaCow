@@ -38,6 +38,7 @@ El catálogo es fijo en el código. Cada permiso protege exactamente un tipo de 
 | `computers.manage` | Crear, renombrar, mover, habilitar/deshabilitar y eliminar cuentas de equipo. |
 | `audit.read` | Leer el registro de auditoría. |
 | `providers.manage` | Gestionar los directorios almacenados en la base de datos. |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | Leer y cambiar la configuración de límites de tasa. |
 | `roles.manage` | Editar las asignaciones de roles y lo que cada rol puede hacer. **Equivalente a root**: quien lo posee puede concederse todo lo demás. |
 
@@ -62,7 +63,7 @@ Lo que contiene cada uno en una base de datos recién creada:
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 Notas:
 

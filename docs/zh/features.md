@@ -35,7 +35,7 @@ description: >-
 - 响应中包含令牌、用户信息（姓名、电子邮件、DN、所属组、角色）以及当前权限。
 - 无论成功与否，每次登录尝试都会记入审计日志。
 
-**自助注册**：`POST /api/v1/auth/register` 允许未经身份验证的调用方创建目录账户。除非设置 `Auth:AllowSelfRegistration=true`，否则默认关闭。请保持其关闭状态。
+**自助注册**：`POST /api/v1/auth/register` 允许未经身份验证的调用方创建目录账户。除非设置 `Auth:AllowSelfRegistration=true`，否则默认关闭。请保持其关闭状态。此复刻在该设置关闭时也会隐藏登录页上的注册页签。控制台通过 `GET /api/v1/auth/options` 读取该状态。
 
 ## 用户
 
@@ -57,7 +57,7 @@ description: >-
 
 **创建**接收姓名、电子邮件和密码，并在 `uid=<local part>,<BaseDn>` 下写入一个 `inetOrgPerson`；请参阅[写入内容](directories.md#new-accounts)（其中包含 Active Directory 的注意事项）。若电子邮件已被使用，或登录名已被其他条目占用、或仍被某个 `posixGroup` 列为成员，则会返回 `409`（请参阅[组成员身份](directories.md#group-membership)）。
 
-**编辑**可修改 `displayName`、`mail` 和/或密码。登录名（RDN、`uid`）不会随电子邮件一起更改。新的电子邮件不得属于其他账户。
+**编辑**可修改 `displayName`、`mail` 和/或密码。登录名（RDN、`uid`）不会随电子邮件一起更改。新的电子邮件不得属于其他账户。同一表单还可以锁定账户，并设置或清除“密码永不过期”。
 
 **受保护目标**：当目标账户拥有的权限高于您、在目录中属于特权账户，或是绑定账户时，编辑、重置其密码以及删除该账户的操作都将被拒绝。请参阅[访问控制](access-control.md#protected-targets)。
 

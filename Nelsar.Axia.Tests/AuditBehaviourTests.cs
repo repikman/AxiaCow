@@ -61,6 +61,7 @@ public class AuditBehaviourTests
         services.AddSingleton(permissions);
         services.AddSingleton<Nelsar.Axia.Domain.Repositories.IAuditRepository>(trail);
         services.WithNoRoleMappings();
+        services.WithMailcowPorts();
 
         return (services.BuildServiceProvider().GetRequiredService<ISender>(), trail, ldap);
     }

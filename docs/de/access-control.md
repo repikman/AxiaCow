@@ -38,6 +38,7 @@ Der Katalog ist im Code festgelegt. Jede Berechtigung schützt genau eine Art vo
 | `computers.manage` | Computerkonten erstellen, umbenennen, verschieben, aktivieren/deaktivieren und löschen. |
 | `audit.read` | Das Audit-Protokoll lesen. |
 | `providers.manage` | Die in der Datenbank gespeicherten Verzeichnisse verwalten. |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | Rate-Limit-Einstellungen lesen und ändern. |
 | `roles.manage` | Rollenzuordnungen bearbeiten und festlegen, was jede Rolle tun darf. **De facto Root**: Wer diese Berechtigung besitzt, kann sich selbst alle anderen gewähren. |
 
@@ -62,7 +63,7 @@ Was jede Rolle bei einer neuen Datenbank umfasst:
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 Hinweise:
 

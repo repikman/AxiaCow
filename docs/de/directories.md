@@ -255,6 +255,8 @@ uid: <local part>
 | Name | `displayName` |
 | E-Mail | nur `mail`. RDN und `uid` bleiben bestehen, sodass sich der Anmeldename nicht ändert. |
 | Passwort | wie oben |
+| Sperren / Entsperren | `userAccountControl`-Bit `ACCOUNTDISABLE` (`0x2`). Andere Bits bleiben. |
+| Kennwort läuft nie ab | `userAccountControl`-Bit `DONT_EXPIRE_PASSWD` (`0x10000`) |
 | Löschen | der Eintrag |
 
 Konten werden immer per DN adressiert, niemals durch erneutes Suchen nach einem Anmeldenamen oder

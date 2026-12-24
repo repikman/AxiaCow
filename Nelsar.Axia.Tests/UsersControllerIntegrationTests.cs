@@ -570,6 +570,31 @@ public class UsersControllerIntegrationTests
     }
 
     [Fact]
+    public async Task AuthOptions_HideSelfRegistration_ByDefault()
+    {
+        using var factory = new ApiTestFactory(_ => { });
+        var options = await factory.CreateClient()
+            .GetFromJsonAsync<AuthOptionsResponse>("/api/v1/auth/options");
+
+        Assert.NotNull(options);
+        Assert.False(options.AllowSelfRegistration);
+    }
+
+    [Fact]
+    public async Task AuthOptions_ReportSelfRegistration_WhenADeploymentAsksForIt()
+    {
+        using var factory = new ApiTestFactory(
+            _ => { },
+            new Dictionary<string, string?> { ["Auth:AllowSelfRegistration"] = "true" });
+
+        var options = await factory.CreateClient()
+            .GetFromJsonAsync<AuthOptionsResponse>("/api/v1/auth/options");
+
+        Assert.NotNull(options);
+        Assert.True(options.AllowSelfRegistration);
+    }
+
+    [Fact]
     public async Task AuthRegister_ReturnsCreated_WhenRegistrationSucceeds()
     {
         var ldapServiceMock = new Mock<ILdapService>();

@@ -28,6 +28,7 @@ public class DefaultGrantsTests
         Permissions.ProvidersManage,
         Permissions.RolesManage,
         Permissions.RateLimitsManage,
+        Permissions.MailcowManage,
     ];
 
     [Fact]
@@ -82,6 +83,7 @@ public class DefaultGrantsTests
         await db.SaveChangesAsync();
 
         await migrator.MigrateAsync();
+        await DbInitializer.EnsureAdminHoldsTheCatalogueAsync(db, Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance);
 
         var granted = await db.RolePermissions.AsNoTracking().ToListAsync();
         foreach (var (role, expected) in DbInitializer.DefaultGrants)
@@ -135,7 +137,7 @@ public class DefaultGrantsTests
             [UserRoles.UserCreator] = [.. everyAuthenticatedUser, Permissions.UsersList, Permissions.UsersCreate],
             [UserRoles.UserEditor] = [.. everyAuthenticatedUser, Permissions.UsersUpdate],
             [UserRoles.UserDeleter] = [.. everyAuthenticatedUser, Permissions.UsersDelete],
-            [UserRoles.Admin] = [.. Permissions.All],
+            [UserRoles.Admin] = [.. Permissions.All.Where(permission => permission != Permissions.MailcowManage)],
         };
     }
 }

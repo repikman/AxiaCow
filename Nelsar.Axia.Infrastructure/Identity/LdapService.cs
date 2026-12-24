@@ -87,6 +87,12 @@ internal class LdapService : ILdapService
         return Task.CompletedTask;
     }
 
+    public Task SetUserAccountFlagsAsync(string distinguishedName, bool? locked, bool? passwordNeverExpires)
+    {
+        _providerFactory.Resolve().SetUserAccountFlags(distinguishedName, locked, passwordNeverExpires);
+        return Task.CompletedTask;
+    }
+
     public Task<bool> DeleteUserAsync(string distinguishedName) =>
         Task.FromResult(_providerFactory.Resolve().DeleteUser(distinguishedName));
 

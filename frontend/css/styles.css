@@ -304,6 +304,21 @@ label.checkbox { display: flex; align-items: center; gap: 8px; font-size: 13.5px
 
 .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
 
+.alias-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.alias-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 13.5px;
+}
+.alias-add { display: flex; gap: 8px; align-items: center; }
+.alias-add input { flex: 1; }
+
 .search-box {
   flex: 1; max-width: 460px; height: 36px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);

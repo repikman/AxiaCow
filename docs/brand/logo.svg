@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="Nelsar.Axia">
-  <defs>
-    <linearGradient id="axia-leg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6366F1"/>
-      <stop offset="1" stop-color="#4338CA"/>
-    </linearGradient>
-  </defs>
-  <g fill="none" stroke-linecap="round">
-    <path d="M32 12 L12 54 M32 12 L52 54" stroke="url(#axia-leg)" stroke-width="6"/>
-    <path d="M20.1 37 H43.9" stroke="#14B8A6" stroke-width="4.5"/>
-  </g>
-  <circle cx="32" cy="12" r="6.5" fill="#4F46E5"/>
-  <circle cx="12" cy="54" r="5.5" fill="#4338CA"/>
-  <circle cx="52" cy="54" r="5.5" fill="#4338CA"/>
-  <circle cx="32" cy="37" r="4" fill="#14B8A6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" width="340" height="64" role="img" aria-label="AxiaCow">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#0F766E"/>
+  <path d="M19 23 C14 9 25 7 27 19" fill="#F3E0C2"/>
+  <path d="M45 23 C50 9 39 7 37 19" fill="#F3E0C2"/>
+  <ellipse cx="15.5" cy="31" rx="7.2" ry="5.2" fill="#E4C49A" transform="rotate(-28 15.5 31)"/>
+  <ellipse cx="48.5" cy="31" rx="7.2" ry="5.2" fill="#E4C49A" transform="rotate(28 48.5 31)"/>
+  <ellipse cx="32" cy="35" rx="16.5" ry="15.2" fill="#F8EBD4"/>
+  <ellipse cx="23.5" cy="28.5" rx="4.2" ry="3.1" fill="#C9A36A"/>
+  <circle cx="26.2" cy="33.4" r="2.3" fill="#1F2933"/>
+  <circle cx="37.8" cy="33.4" r="2.3" fill="#1F2933"/>
+  <circle cx="26.9" cy="32.7" r="0.7" fill="#FFFFFF"/>
+  <circle cx="38.5" cy="32.7" r="0.7" fill="#FFFFFF"/>
+  <ellipse cx="32" cy="42.4" rx="8.2" ry="6.1" fill="#E7B39C"/>
+  <circle cx="29.1" cy="42.4" r="1.35" fill="#7A4638"/>
+  <circle cx="34.9" cy="42.4" r="1.35" fill="#7A4638"/>
   <g font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-    <text x="78" y="44" font-size="38" font-weight="700" letter-spacing="-0.5" fill="#1E1B4B">Axia</text>
-    <text x="80" y="60" font-size="11" font-weight="600" letter-spacing="2.2" fill="#64748B">BY NELSAR</text>
+    <text x="80" y="40" font-size="32" font-weight="700" letter-spacing="-0.6" fill="#134E4A">AxiaCow</text>
+    <text x="82" y="56" font-size="11" font-weight="600" letter-spacing="1.8" fill="#64748B">LDAP AND MAILCOW</text>
   </g>
 </svg>

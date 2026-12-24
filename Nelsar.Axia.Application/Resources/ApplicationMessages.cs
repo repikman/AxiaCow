@@ -269,6 +269,54 @@ public static class ApplicationMessages
 
     public static string PasswordChangeUnsupported() => Get(nameof(PasswordChangeUnsupported));
 
+    public static string CannotLockOwnAccount() => Get(nameof(CannotLockOwnAccount));
+
+    public static string AccountFlagsUnsupported() => Get(nameof(AccountFlagsUnsupported));
+
+    public static string AccountStillUnavailable() => Get(nameof(AccountStillUnavailable));
+
+    public static string MailcowApiKeyMissing() => Get(nameof(MailcowApiKeyMissing));
+
+    public static string MailcowProbeNotConfigured() => Get(nameof(MailcowProbeNotConfigured));
+
+    public static string MailcowProbeSucceeded() => Get(nameof(MailcowProbeSucceeded));
+
+    public static string MailcowProbeUnauthorized() => Get(nameof(MailcowProbeUnauthorized));
+
+    public static string MailcowProbeHttpFailed(int status) => Format(nameof(MailcowProbeHttpFailed), status);
+
+    public static string MailcowProbeTimedOut() => Get(nameof(MailcowProbeTimedOut));
+
+    public static string MailcowProbeUnreachable() => Get(nameof(MailcowProbeUnreachable));
+
+    public static string MailcowAliasesNeedMailbox() => Get(nameof(MailcowAliasesNeedMailbox));
+
+    public static string MailcowConnectionDisabled() => Get(nameof(MailcowConnectionDisabled));
+
+    public static string MailcowAliasIsMailbox() => Get(nameof(MailcowAliasIsMailbox));
+
+    public static string MailcowAliasUnauthorized() => Get(nameof(MailcowAliasUnauthorized));
+
+    public static string MailcowAliasUnreachable() => Get(nameof(MailcowAliasUnreachable));
+
+    public static string MailcowAliasTimedOut() => Get(nameof(MailcowAliasTimedOut));
+
+    public static string MailcowAliasHttpFailed(int status) => Format(nameof(MailcowAliasHttpFailed), status);
+
+    public static string MailcowAliasRejected() => Get(nameof(MailcowAliasRejected));
+
+    public static string MailcowSyncUnauthorized() => Get(nameof(MailcowSyncUnauthorized));
+
+    public static string MailcowSyncUnreachable() => Get(nameof(MailcowSyncUnreachable));
+
+    public static string MailcowSyncTimedOut() => Get(nameof(MailcowSyncTimedOut));
+
+    public static string MailcowSyncHttpFailed(int status) => Format(nameof(MailcowSyncHttpFailed), status);
+
+    public static string MailcowSyncRejected() => Get(nameof(MailcowSyncRejected));
+
+    public static string MailcowMailboxDidNotAppear() => Get(nameof(MailcowMailboxDidNotAppear));
+
     private static string Get(string key) =>
         Manager.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 

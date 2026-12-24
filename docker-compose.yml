@@ -70,6 +70,7 @@ services:
     volumes:
       - ldap-certs:/container/service/slapd/assets/certs:ro
       - ./deploy/quickstart/bootstrap.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/50-demo.ldif:ro
+      - ./deploy/quickstart/account-flags.schema.ldif:/container/service/slapd/assets/config/bootstrap/schema/account-flags.ldif:ro
       - ldap-data:/var/lib/ldap
       - ldap-config:/etc/ldap/slapd.d
     depends_on:
@@ -116,6 +117,10 @@ services:
       # The console's nginx is the only way in. Naming it is what lets the API believe its
       # X-Forwarded-For, so each browser gets its own sign-in rate limit rather than sharing one.
       ReverseProxy__KnownProxies__0: 172.31.250.10
+
+      # Fork default: the login page and POST /auth/register stay closed. Accounts are
+      # created by an administrator, which is what a Mailcow helpdesk stand needs.
+      Auth__AllowSelfRegistration: "false"
 
       # Logs to stdout only: `docker compose logs api`.
       Observability__File__Enabled: "false"

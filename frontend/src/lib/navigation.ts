@@ -54,6 +54,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { path: "/role-mappings", label: "nav.roleMappings", icon: "◇", permission: "roles.manage" },
       { path: "/roles", label: "nav.roles", icon: "◈", permission: "roles.manage" },
       { path: "/rate-limits", label: "nav.rateLimits", icon: "◆", permission: "ratelimits.manage" },
+      { path: "/mailcow", label: "nav.mailcow", icon: "✉", permission: "mailcow.manage" },
     ],
   },
   {

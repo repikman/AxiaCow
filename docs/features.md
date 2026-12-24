@@ -33,6 +33,8 @@ reference.
 
 **Self-registration**: `POST /api/v1/auth/register` creates a directory account for an
 unauthenticated caller. Off unless `Auth:AllowSelfRegistration=true`. Leave it off.
+This fork also hides the Register tab on the login page while that setting is off.
+The console reads `GET /api/v1/auth/options` to decide.
 
 ## Users
 
@@ -61,10 +63,15 @@ values are flagged; values of credential attributes (passwords, LAPS) are withhe
 `uid=<local part>,<BaseDn>`; see [what is written](directories.md#new-accounts), including the
 Active Directory caveat. An e-mail already in use is a `409`, and so is a login that another entry
 already has or that a `posixGroup` still lists as a member (see
-[group membership](directories.md#group-membership)).
+[group membership](directories.md#group-membership)). The same form can ask Mailcow to sync
+with LDAP immediately; see [Mailcow LDAP sync](fork/mailcow-ldap-sync.md).
 
 **Edit** changes `displayName`, `mail` and/or the password. The login (RDN, `uid`) does not change
-with the e-mail. A new e-mail must not belong to another account.
+with the e-mail. A new e-mail must not belong to another account. The same form can lock the
+account and set or clear **Password never expires**; see
+[Account lock and password never expires](fork/account-flags.md). The same form can also
+create and delete Mailcow aliases for that mailbox; see
+[Mailcow aliases](fork/mailcow-aliases.md).
 
 **Protected targets**: editing, resetting the password of, and deleting an account are refused when
 it holds more than you do, is privileged in the directory, or is the bind account. See
@@ -317,6 +324,7 @@ container it is served by nginx on port 8080.
 | LDAP providers | directories in the database | `providers.manage` |
 | Role mappings, Roles | group → role mappings; role → permissions | `roles.manage` |
 | Rate limiting | the two policies | `ratelimits.manage` |
+| Mailcow | API address, key, TLS, timeout, connection test | `mailcow.manage` |
 | Audit log | paged events | `audit.read` |
 
 The sidebar footer has the theme switch (light/dark), the language picker and sign-out (which

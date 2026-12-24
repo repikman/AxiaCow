@@ -249,6 +249,8 @@ uid: <local part>
 | Nombre | `displayName` |
 | Correo electrónico | solo `mail`. El RDN y `uid` permanecen igual, por lo que el inicio de sesión no cambia. |
 | Contraseña | como arriba |
+| Bloquear / desbloquear | bit `ACCOUNTDISABLE` (`0x2`) de `userAccountControl`. El resto de bits se conserva. |
+| La contraseña nunca caduca | bit `DONT_EXPIRE_PASSWD` (`0x10000`) de `userAccountControl` |
 | Eliminar | la entrada |
 
 Las cuentas se direccionan siempre por DN, nunca volviendo a buscar un inicio de sesión o una

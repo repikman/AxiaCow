@@ -17,6 +17,7 @@ public interface IAppDbContext
     DbSet<Provider> Providers { get; }
     DbSet<RoleMapping> RoleMappings { get; }
     DbSet<RateLimitSettings> RateLimitSettings { get; }
+    DbSet<MailcowSettings> MailcowSettings { get; }
     DbSet<UserLookupEntry> UserLookups { get; }
     DbSet<RolePermission> RolePermissions { get; }
 

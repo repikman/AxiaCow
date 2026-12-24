@@ -15,7 +15,7 @@ namespace Nelsar.Axia.Migrations.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.10");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
 
             modelBuilder.Entity("Nelsar.Axia.Domain.Entities.AuditEvent", b =>
                 {
@@ -130,6 +130,40 @@ namespace Nelsar.Axia.Migrations.Sqlite.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LdapConfigurations", (string)null);
+                });
+
+            modelBuilder.Entity("Nelsar.Axia.Domain.Entities.MailcowSettings", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("BaseUrl")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("EncryptedApiKey")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(2048)
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("");
+
+                    b.Property<bool>("SkipTlsVerify")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TimeoutSeconds")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MailcowSettings", (string)null);
                 });
 
             modelBuilder.Entity("Nelsar.Axia.Domain.Entities.Provider", b =>

@@ -428,6 +428,33 @@ public class UserServiceTests
     }
 
     [Fact]
+    public async Task UpdateAsync_WritesAccountLockAndPasswordNeverExpires()
+    {
+        var ldapServiceMock = AliceDirectory();
+        ldapServiceMock.Setup(x => x.SetUserAccountFlagsAsync(Alice().Dn, true, true))
+            .Returns(Task.CompletedTask);
+        ldapServiceMock.Setup(x => x.GetUserByDnAsync(Alice().Dn))
+            .ReturnsAsync(new LdapUserInfo
+            {
+                Dn = Alice().Dn,
+                Email = Alice().Email,
+                DisplayName = "Alice",
+                IsDisabled = true,
+                PasswordNeverExpires = true
+            });
+
+        var sender = CreateSender(ldapServiceMock.Object);
+        var before = (await sender.Send(new GetAllUsersQuery())).Items.Single();
+
+        var updated = await sender.Send(new UpdateUserCommand(before.Id, "Alice", null, null, true, true));
+
+        Assert.NotNull(updated);
+        Assert.True(updated.Locked);
+        Assert.True(updated.PasswordNeverExpires);
+        ldapServiceMock.Verify(x => x.SetUserAccountFlagsAsync(Alice().Dn, true, true), Times.Once);
+    }
+
+    [Fact]
     public async Task DeleteAsync_RemovesTheIndexRow()
     {
         const string email = "alice@example.com";

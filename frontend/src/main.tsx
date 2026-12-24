@@ -23,6 +23,7 @@ import { ComputersPage } from "./containers/ComputersPage";
 import { DashboardPage } from "./containers/DashboardPage";
 import { GroupsPage } from "./containers/GroupsPage";
 import { LoginPage } from "./containers/LoginPage";
+import { MailcowSettingsPage } from "./containers/MailcowSettingsPage";
 import { OrgUnitsPage } from "./containers/OrgUnitsPage";
 import { ProvidersPage } from "./containers/ProvidersPage";
 import { RateLimitsPage } from "./containers/RateLimitsPage";
@@ -96,6 +97,7 @@ page("/providers", () => <ProvidersPage />, "providers.manage");
 page("/role-mappings", () => <RoleMappingsPage />, "roles.manage");
 page("/roles", () => <RolesPage />, "roles.manage");
 page("/rate-limits", () => <RateLimitsPage />, "ratelimits.manage");
+page("/mailcow", () => <MailcowSettingsPage />, "mailcow.manage");
 page("/audit", () => <AuditPage />, "audit.read");
 
 applyStoredTheme();

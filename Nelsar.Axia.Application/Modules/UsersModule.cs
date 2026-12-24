@@ -47,14 +47,29 @@ internal sealed class UsersModule : IUsersModule
     public Task<UserAttributesDto?> GetAttributesAsync(Guid id, CancellationToken cancellationToken = default) =>
         _sender.Send(new GetUserAttributesQuery(id), cancellationToken);
 
+    public Task<UserMailcowAliasesDto?> GetMailcowAliasesAsync(Guid id, CancellationToken cancellationToken = default) =>
+        _sender.Send(new GetUserMailcowAliasesQuery(id), cancellationToken);
+
+    public Task<MailcowSyncAvailabilityDto> GetMailcowSyncAvailabilityAsync(CancellationToken cancellationToken = default) =>
+        _sender.Send(new GetMailcowSyncAvailabilityQuery(), cancellationToken);
+
     public Task<UserDto> CreateAsync(UserCreateRequest request, CancellationToken cancellationToken = default) =>
-        _sender.Send(new CreateUserCommand(request.Email, request.Name, request.Password), cancellationToken);
+        _sender.Send(new CreateUserCommand(request.Email, request.Name, request.Password, request.SyncMailcow), cancellationToken);
 
     public Task<UserDto?> UpdateAsync(
         Guid id,
         UserUpdateRequest request,
         CancellationToken cancellationToken = default) =>
-        _sender.Send(new UpdateUserCommand(id, request.Name, request.Email, request.Password), cancellationToken);
+        _sender.Send(
+            new UpdateUserCommand(
+                id,
+                request.Name,
+                request.Email,
+                request.Password,
+                request.Locked,
+                request.PasswordNeverExpires,
+                request.Aliases),
+            cancellationToken);
 
     public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default) =>
         _sender.Send(new DeleteUserCommand(id), cancellationToken);

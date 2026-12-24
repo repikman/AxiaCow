@@ -94,4 +94,16 @@
   <data name="PatternRegexTooSlow" xml:space="preserve">
     <value>该正则表达式处理此文本耗时过长。请简化它（常见原因是 (a+)+ 这类嵌套重复），或粘贴更少的行。</value>
   </data>
+  <data name="MailcowTimeoutOutOfRange" xml:space="preserve">
+    <value>Mailcow 超时必须在 {1} 到 {2} 秒之间（当前为 {0}）。</value>
+  </data>
+  <data name="MailcowBaseUrlInvalid" xml:space="preserve">
+    <value>Mailcow 地址必须是不含凭据的 http 或 https URL。</value>
+  </data>
+  <data name="MailcowApiKeyRequired" xml:space="preserve">
+    <value>启用连接前必须填写 Mailcow API 密钥。</value>
+  </data>
+  <data name="MailcowBaseUrlRequired" xml:space="preserve">
+    <value>启用连接前必须填写 Mailcow 地址。</value>
+  </data>
 </root>

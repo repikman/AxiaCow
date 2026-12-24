@@ -49,7 +49,9 @@ internal sealed class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQuery
             Name = user.Name,
             Role = user.Role,
             Dn = user.Dn,
-            Groups = [.. entry.Groups]
+            Groups = [.. entry.Groups],
+            Locked = entry.IsDisabled,
+            PasswordNeverExpires = entry.PasswordNeverExpires
         };
     }
 }

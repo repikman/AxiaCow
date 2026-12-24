@@ -10,9 +10,9 @@ description: >-
   Massenbereitstellung.
 ---
 
-# Nelsar.Axia — Open-Source-Webkonsole und REST-API für Active Directory und LDAP
+# AxiaCow — Open-Source-Webkonsole und REST-API für Active Directory und LDAP
 
-**Nelsar.Axia** ist eine selbst gehostete Weboberfläche und REST-API zur Verwaltung von **Active Directory**,
+**AxiaCow** ist eine selbst gehostete Weboberfläche und REST-API zur Verwaltung von **Active Directory**,
 **Samba AD**, **OpenLDAP** und anderen LDAP-Verzeichnissen direkt im Browser: Benutzer, Gruppen, Organisationseinheiten (OUs)
 und Computerkonten, über mehrere Verzeichnisse hinweg aus einer einzigen Instanz — mit rollenbasierter Zugriffskontrolle,
 einem Audit-Log und Massenbereitstellung von Benutzern.

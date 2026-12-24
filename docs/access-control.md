@@ -29,6 +29,7 @@ The catalogue is fixed in code. Each permission guards exactly one kind of opera
 | `audit.read` | Read the audit log. |
 | `providers.manage` | Manage the directories stored in the database. |
 | `ratelimits.manage` | Read and change rate-limit settings. |
+| `mailcow.manage` | Read, change and test the Mailcow API connection. The key is never returned. |
 | `roles.manage` | Edit role mappings and what each role may do. **Effectively root**: whoever holds it can grant themselves everything else. |
 
 `GET /api/v1/me/permissions` answers with the caller's current set.
@@ -52,7 +53,7 @@ What each holds on a fresh database:
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 Notes:
 

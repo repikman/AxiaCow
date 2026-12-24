@@ -15,6 +15,8 @@ export interface LoginViewProps {
   registerForm: EntityFormState<RegisterFormValues>;
   directories: SelectableDirectoriesState;
   apiUrl: ApiBaseUrlState;
+  /** Fork default is false: the login page offers sign-in only. */
+  allowSelfRegistration: boolean;
 }
 
 interface SubmitButtonProps {
@@ -152,13 +154,14 @@ export function LoginView({
   registerForm,
   directories,
   apiUrl,
+  allowSelfRegistration,
 }: LoginViewProps): JSX.Element {
   return (
     <div className="login-screen">
       <div className="login-card">
         <div className="login-card__logo">
           <img className="sidebar__logo" src="/favicon.svg" alt="" />
-          <div style={{ fontWeight: 700, fontSize: "18px" }}>Axia</div>
+          <div style={{ fontWeight: 700, fontSize: "18px" }}>AxiaCow</div>
           {/* The language control has to be reachable before signing in: someone who cannot read
               the current language cannot get past this screen to change it. */}
           <div style={{ marginInlineStart: "auto" }}>
@@ -168,24 +171,28 @@ export function LoginView({
         <h1 className="login-card__title">{t("login.title")}</h1>
         <p className="login-card__sub">{t("login.subtitle")}</p>
 
-        <Tabs
-          value={mode}
-          variant="pill"
-          onChange={(next: string) => {
-            if (isLoginMode(next)) onModeChange(next);
-          }}
-        >
-          <Tabs.List label={t("login.tabs")}>
-            <Tabs.Tab value="login">{t("login.tabLogin")}</Tabs.Tab>
-            <Tabs.Tab value="register">{t("login.tabRegister")}</Tabs.Tab>
-          </Tabs.List>
-          <Tabs.Panel value="login">
-            <LoginForm form={loginForm} directories={directories} />
-          </Tabs.Panel>
-          <Tabs.Panel value="register">
-            <RegisterForm form={registerForm} directories={directories} />
-          </Tabs.Panel>
-        </Tabs>
+        {allowSelfRegistration ? (
+          <Tabs
+            value={mode}
+            variant="pill"
+            onChange={(next: string) => {
+              if (isLoginMode(next)) onModeChange(next);
+            }}
+          >
+            <Tabs.List label={t("login.tabs")}>
+              <Tabs.Tab value="login">{t("login.tabLogin")}</Tabs.Tab>
+              <Tabs.Tab value="register">{t("login.tabRegister")}</Tabs.Tab>
+            </Tabs.List>
+            <Tabs.Panel value="login">
+              <LoginForm form={loginForm} directories={directories} />
+            </Tabs.Panel>
+            <Tabs.Panel value="register">
+              <RegisterForm form={registerForm} directories={directories} />
+            </Tabs.Panel>
+          </Tabs>
+        ) : (
+          <LoginForm form={loginForm} directories={directories} />
+        )}
 
         {apiUrl.editable && (
           <details style={{ marginTop: "20px" }}>

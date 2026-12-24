@@ -196,7 +196,7 @@ Migrations are applied automatically at startup, each database from its own set.
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `Auth:AllowSelfRegistration` | `false` | Whether `POST /api/v1/auth/register` creates a directory account for an unauthenticated caller. Off, and worth leaving off: only the rate limiter stands in front of it. Administrators create accounts with `POST /api/v1/users`. |
+| `Auth:AllowSelfRegistration` | `false` | Whether `POST /api/v1/auth/register` creates a directory account for an unauthenticated caller. Off, and worth leaving off: only the rate limiter stands in front of it. Administrators create accounts with `POST /api/v1/users`. While this is off, the login page hides Register. |
 
 ## `Cors`
 

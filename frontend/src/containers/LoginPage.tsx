@@ -5,6 +5,7 @@ import { setSession } from "../lib/auth";
 import { navigate } from "../lib/router";
 import { toast } from "../lib/ui";
 import { useApiBaseUrl } from "../hooks/useApiBaseUrl";
+import { useAuthOptions } from "../hooks/useAuthOptions";
 import { useSelectableDirectories } from "../hooks/useSelectableDirectories";
 import { useEntityForm } from "../hooks/useEntityForm";
 import type { FormErrors } from "../hooks/useEntityForm";
@@ -45,6 +46,7 @@ export function LoginPage(): JSX.Element {
   const [mode, setMode] = useState<LoginMode>("login");
   const apiUrl = useApiBaseUrl();
   const directories = useSelectableDirectories();
+  const authOptions = useAuthOptions(apiUrl.value);
 
   // The chosen directory is needed by both the request and the session, but differently: the
   // request wants the id as a header, the session wants the id with its name so there is something
@@ -98,12 +100,13 @@ export function LoginPage(): JSX.Element {
 
   return (
     <LoginView
-      mode={mode}
+      mode={authOptions.allowSelfRegistration ? mode : "login"}
       onModeChange={setMode}
       loginForm={loginForm}
       registerForm={registerForm}
       directories={directories}
       apiUrl={apiUrl}
+      allowSelfRegistration={authOptions.allowSelfRegistration}
     />
   );
 }

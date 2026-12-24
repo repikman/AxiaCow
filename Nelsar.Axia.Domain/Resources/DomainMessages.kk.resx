@@ -94,4 +94,16 @@
   <data name="PatternRegexTooSlow" xml:space="preserve">
     <value>Тұрақты өрнек бұл мәтінде тым ұзақ орындалады. Оны жеңілдетіңіз — әдетте себебі (a+)+ сияқты кірістірілген қайталау — немесе азырақ жол қойыңыз.</value>
   </data>
+  <data name="MailcowTimeoutOutOfRange" xml:space="preserve">
+    <value>Mailcow күту уақыты {1} мен {2} секунд аралығында болуы керек (көрсетілгені {0}).</value>
+  </data>
+  <data name="MailcowBaseUrlInvalid" xml:space="preserve">
+    <value>Mailcow мекенжайы тіркелгі деректерінсіз http немесе https URL болуы керек.</value>
+  </data>
+  <data name="MailcowApiKeyRequired" xml:space="preserve">
+    <value>Қосылымды қоспас бұрын Mailcow API кілті керек.</value>
+  </data>
+  <data name="MailcowBaseUrlRequired" xml:space="preserve">
+    <value>Қосылымды қоспас бұрын Mailcow мекенжайы керек.</value>
+  </data>
 </root>

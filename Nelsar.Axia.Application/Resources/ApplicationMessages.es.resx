@@ -277,4 +277,76 @@
   <data name="AccountNameTaken" xml:space="preserve">
     <value>Ya existe una entrada con este nombre donde se crean las cuentas nuevas. Dé otro nombre a la cuenta.</value>
   </data>
+  <data name="CannotLockOwnAccount" xml:space="preserve">
+    <value>No puede bloquear su propia cuenta.</value>
+  </data>
+  <data name="AccountFlagsUnsupported" xml:space="preserve">
+    <value>Este directorio no puede almacenar el bloqueo de la cuenta ni el indicador de que la contraseña nunca caduca.</value>
+  </data>
+  <data name="AccountStillUnavailable" xml:space="preserve">
+    <value>La cuenta sigue sin estar disponible por otro motivo, por ejemplo porque ha caducado.</value>
+  </data>
+  <data name="MailcowProbeSucceeded" xml:space="preserve">
+    <value>Mailcow respondió a la solicitud de la API.</value>
+  </data>
+  <data name="MailcowProbeHttpFailed" xml:space="preserve">
+    <value>Mailcow respondió con HTTP {0}.</value>
+  </data>
+  <data name="MailcowProbeUnauthorized" xml:space="preserve">
+    <value>Mailcow rechazó la clave de API.</value>
+  </data>
+  <data name="MailcowProbeUnreachable" xml:space="preserve">
+    <value>No se pudo alcanzar Mailcow en esa dirección.</value>
+  </data>
+  <data name="MailcowProbeTimedOut" xml:space="preserve">
+    <value>Mailcow no respondió antes del tiempo de espera.</value>
+  </data>
+  <data name="MailcowProbeNotConfigured" xml:space="preserve">
+    <value>Introduzca una dirección de Mailcow antes de probar la conexión.</value>
+  </data>
+  <data name="MailcowApiKeyMissing" xml:space="preserve">
+    <value>No hay una clave de API de Mailcow guardada. Introduzca una para probar la conexión.</value>
+  </data>
+  <data name="MailcowAliasesNeedMailbox" xml:space="preserve">
+    <value>Esta cuenta no tiene dirección de correo, así que no se pueden gestionar alias de Mailcow.</value>
+  </data>
+  <data name="MailcowConnectionDisabled" xml:space="preserve">
+    <value>La conexión con Mailcow está desactivada o incompleta. Un administrador puede configurarla en Administración → Mailcow.</value>
+  </data>
+  <data name="MailcowAliasIsMailbox" xml:space="preserve">
+    <value>Un alias no puede ser la misma dirección que el buzón.</value>
+  </data>
+  <data name="MailcowAliasUnauthorized" xml:space="preserve">
+    <value>Mailcow rechazó la clave de API al leer o cambiar alias.</value>
+  </data>
+  <data name="MailcowAliasUnreachable" xml:space="preserve">
+    <value>No se pudo alcanzar Mailcow para leer o cambiar alias.</value>
+  </data>
+  <data name="MailcowAliasTimedOut" xml:space="preserve">
+    <value>Mailcow no respondió a la solicitud de alias antes del tiempo de espera.</value>
+  </data>
+  <data name="MailcowAliasHttpFailed" xml:space="preserve">
+    <value>Mailcow respondió a la solicitud de alias con HTTP {0}.</value>
+  </data>
+  <data name="MailcowAliasRejected" xml:space="preserve">
+    <value>Mailcow rechazó el cambio de alias.</value>
+  </data>
+  <data name="MailcowSyncUnauthorized" xml:space="preserve">
+    <value>Mailcow rechazó la clave de API al pedir la sincronización LDAP.</value>
+  </data>
+  <data name="MailcowSyncUnreachable" xml:space="preserve">
+    <value>No se pudo alcanzar Mailcow para pedir la sincronización LDAP.</value>
+  </data>
+  <data name="MailcowSyncTimedOut" xml:space="preserve">
+    <value>Mailcow no respondió a la solicitud de sincronización LDAP antes del tiempo de espera.</value>
+  </data>
+  <data name="MailcowSyncHttpFailed" xml:space="preserve">
+    <value>Mailcow respondió a la solicitud de sincronización LDAP con HTTP {0}.</value>
+  </data>
+  <data name="MailcowSyncRejected" xml:space="preserve">
+    <value>Mailcow rechazó la solicitud de sincronización LDAP.</value>
+  </data>
+  <data name="MailcowMailboxDidNotAppear" xml:space="preserve">
+    <value>La cuenta se creó, pero Mailcow no creó el buzón a tiempo.</value>
+  </data>
 </root>

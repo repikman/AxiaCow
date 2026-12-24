@@ -39,6 +39,7 @@ Le catalogue est figé dans le code. Chaque permission protège exactement un ty
 | `computers.manage` | Créer, renommer, déplacer, activer/désactiver et supprimer des comptes d'ordinateur. |
 | `audit.read` | Lire le journal d'audit. |
 | `providers.manage` | Gérer les annuaires enregistrés dans la base de données. |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | Lire et modifier les paramètres de limitation de débit. |
 | `roles.manage` | Modifier les correspondances de rôles et ce que chaque rôle peut faire. **Équivalent à root** : quiconque la détient peut s'accorder tout le reste. |
 
@@ -63,7 +64,7 @@ Ce que chacun détient sur une base de données vierge :
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 Notes :
 

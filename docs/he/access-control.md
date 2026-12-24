@@ -39,6 +39,7 @@ description: >-
 | `computers.manage` | יצירת חשבונות מחשב, שינוי שמם, העברתם, הפעלתם/השבתתם ומחיקתם. |
 | `audit.read` | קריאת יומן הביקורת. |
 | `providers.manage` | ניהול הספריות השמורות במסד הנתונים. |
+| `mailcow.manage` | Mailcow API connection settings. |
 | `ratelimits.manage` | קריאה ושינוי של הגדרות הגבלת הקצב (rate-limit). |
 | `roles.manage` | עריכת מיפויי תפקידים ומה שכל תפקיד רשאי לבצע. **בפועל הרשאת root**: מי שמחזיק בה יכול להעניק לעצמו את כל השאר. |
 
@@ -63,7 +64,7 @@ description: >-
 | `users.update` | | | ✓ | | ✓ |
 | `users.delete` | | | | ✓ | ✓ |
 | `groups.manage`, `orgunits.manage`, `computers.manage` | | | | | ✓ |
-| `audit.read`, `providers.manage`, `ratelimits.manage`, `roles.manage` | | | | | ✓ |
+| `audit.read`, `providers.manage`, `ratelimits.manage`, `mailcow.manage`, `roles.manage` | | | | | ✓ |
 
 הערות:
 

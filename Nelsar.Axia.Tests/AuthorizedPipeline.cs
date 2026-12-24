@@ -27,7 +27,19 @@ internal static class AuthorizedPipeline
     {
         services.AddSingleton<ICurrentUser>(new TestCurrentUser("admin@example.com"));
         services.AddSingleton<IPermissionResolver>(new FixedPermissionResolver([.. Permissions.All]));
-        return services.WithAuditTrail();
+        return services.WithAuditTrail().WithMailcowPorts();
+    }
+
+    /// <summary>
+    /// UpdateUser and the alias read need Mailcow ports even when a test never sends aliases.
+    /// TryAdd, so a test that registers its own keeps it.
+    /// </summary>
+    public static IServiceCollection WithMailcowPorts(this IServiceCollection services)
+    {
+        services.TryAddSingleton(new Mock<IMailcowSettingsRepository>().Object);
+        services.TryAddSingleton(new Mock<IEncryptionService>().Object);
+        services.TryAddSingleton(new Mock<IMailcowClient>().Object);
+        return services;
     }
 
     /// <summary>

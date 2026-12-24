@@ -42,6 +42,13 @@ public interface ILdapService
     /// <exception cref="Nelsar.Axia.Domain.Exceptions.DomainNotFoundException">No entry has that DN.</exception>
     Task UpdateUserAsync(string distinguishedName, string? newName, string? newEmail, string? newPassword);
 
+    /// <summary>
+    /// Sets or clears account lock and "password never expires" on the entry at this DN.
+    /// A null argument leaves that flag unchanged.
+    /// </summary>
+    /// <exception cref="Nelsar.Axia.Domain.Exceptions.DomainNotFoundException">No entry has that DN.</exception>
+    Task SetUserAccountFlagsAsync(string distinguishedName, bool? locked, bool? passwordNeverExpires);
+
     /// <summary>Deletes the entry at exactly this DN; false when there is none.</summary>
     Task<bool> DeleteUserAsync(string distinguishedName);
 

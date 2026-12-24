@@ -94,4 +94,16 @@
   <data name="PatternRegexTooSlow" xml:space="preserve">
     <value>يستغرق التعبير النمطي وقتًا طويلًا جدًا على هذا النص. بسّطه — فالتكرار المتداخل مثل (a+)+ هو السبب المعتاد — أو الصق أسطرًا أقل.</value>
   </data>
+  <data name="MailcowTimeoutOutOfRange" xml:space="preserve">
+    <value>يجب أن تكون مهلة Mailcow بين {1} و{2} ثانية (القيمة {0}).</value>
+  </data>
+  <data name="MailcowBaseUrlInvalid" xml:space="preserve">
+    <value>يجب أن يكون عنوان Mailcow عنوان URL من نوع http أو https دون بيانات اعتماد.</value>
+  </data>
+  <data name="MailcowApiKeyRequired" xml:space="preserve">
+    <value>يلزم مفتاح واجهة Mailcow قبل تمكين الاتصال.</value>
+  </data>
+  <data name="MailcowBaseUrlRequired" xml:space="preserve">
+    <value>يلزم عنوان Mailcow قبل تمكين الاتصال.</value>
+  </data>
 </root>

@@ -169,7 +169,7 @@ server {
 | 功能 | 在受管 OU 上的委派权限 |
 | --- | --- |
 | 读取任意信息 | 默认的 *Authenticated Users* 读取权限即可满足 |
-| 编辑用户 | 对用户对象写入 `displayName`、`mail` |
+| 编辑用户 | 对用户对象写入 `displayName`、`mail`、`userAccountControl` |
 | 重置密码 | 对用户对象授予 *Reset Password* |
 | 创建 / 删除用户 | 创建/删除 *User*（及 *inetOrgPerson*）对象 |
 | 组管理 | 写入 `member`、`description`；创建/删除 *Group* 对象 |

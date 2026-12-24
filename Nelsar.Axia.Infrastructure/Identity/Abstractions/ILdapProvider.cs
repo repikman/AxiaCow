@@ -40,6 +40,13 @@ internal interface ILdapProvider
     /// <exception cref="Nelsar.Axia.Domain.Exceptions.DomainNotFoundException">No entry has that DN.</exception>
     void UpdateUser(string distinguishedName, string? newName, string? newEmail, string? newPassword);
 
+    /// <summary>
+    /// Sets or clears account lock and "password never expires". A null argument leaves that
+    /// flag as the directory currently holds it.
+    /// </summary>
+    /// <exception cref="Nelsar.Axia.Domain.Exceptions.DomainNotFoundException">No entry has that DN.</exception>
+    void SetUserAccountFlags(string distinguishedName, bool? locked, bool? passwordNeverExpires);
+
     /// <summary>False when there was no such entry; refusals are exceptions, never false.</summary>
     bool DeleteUser(string distinguishedName);
 

@@ -94,4 +94,16 @@
   <data name="PatternRegexTooSlow" xml:space="preserve">
     <value>Регулярное выражение обрабатывает этот текст слишком долго. Упростите его — обычно причина во вложенных повторениях вроде (a+)+ — или вставьте меньше строк.</value>
   </data>
+  <data name="MailcowTimeoutOutOfRange" xml:space="preserve">
+    <value>Таймаут Mailcow должен быть от {1} до {2} секунд (указано {0}).</value>
+  </data>
+  <data name="MailcowBaseUrlInvalid" xml:space="preserve">
+    <value>Адрес Mailcow должен быть URL http или https без учётных данных.</value>
+  </data>
+  <data name="MailcowApiKeyRequired" xml:space="preserve">
+    <value>Чтобы включить подключение, нужен ключ API Mailcow.</value>
+  </data>
+  <data name="MailcowBaseUrlRequired" xml:space="preserve">
+    <value>Чтобы включить подключение, нужен адрес Mailcow.</value>
+  </data>
 </root>
