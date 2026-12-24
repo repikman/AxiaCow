@@ -160,7 +160,7 @@ export function LoginView({
     <div className="login-screen">
       <div className="login-card">
         <div className="login-card__logo">
-          <img className="sidebar__logo" src="/favicon.svg" alt="" />
+          <img className="sidebar__logo" src="/favicon.svg?v=axiacow" alt="" />
           <div style={{ fontWeight: 700, fontSize: "18px" }}>AxiaCow</div>
           {/* The language control has to be reachable before signing in: someone who cannot read
               the current language cannot get past this screen to change it. */}

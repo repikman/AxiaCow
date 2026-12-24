@@ -44,7 +44,7 @@ export function ShellView({
   return (
     <AppShell activePath={activePath}>
       <AppShell.Sidebar>
-        <AppShell.Brand logo="/favicon.svg" name="AxiaCow" />
+        <AppShell.Brand logo="/favicon.svg?v=axiacow" name="AxiaCow" />
         <AppShell.ApiBadge url={apiBaseUrl} />
         {directoryName !== null && <AppShell.DirectoryBadge name={directoryName} />}
 
